@@ -1,0 +1,47 @@
+name: Sync playlist
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - playlist.csv
+      - sync/**
+      - .github/workflows/sync.yml
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Report the changes without making them
+        type: boolean
+        default: false
+      max_removals:
+        description: Most tracks this run may remove
+        type: string
+        default: "10"
+
+concurrency:
+  group: spotify-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    environment: spotify
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Sync the Spotify playlist
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+          MAX_REMOVALS: ${{ inputs.max_removals || '10' }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          flags=(--max-removals "$MAX_REMOVALS")
+          if [ "$DRY_RUN" = true ]; then flags+=(--dry-run); fi
+          python3 sync/spotify.py "${flags[@]}"
