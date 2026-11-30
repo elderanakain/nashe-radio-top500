@@ -1,0 +1,11 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7  # a release gets a week in the wild before it is proposed
+    groups:
+      actions:
+        patterns: ["*"]
