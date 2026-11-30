@@ -25,6 +25,7 @@ API = "https://api.spotify.com/v1"
 TOKEN_URL = "https://accounts.spotify.com/api/token"
 USER_AGENT = "nashe-radio-top500-sync"
 ATTEMPTS = 5  # tries per request while Spotify answers 429
+MAX_REMOVALS = 10  # most removals one run may make unless told otherwise
 MAX_WAIT = 120  # seconds; a longer Retry-After ends the run instead of holding the job
 CSV_PATH = Path(__file__).resolve().parent.parent / "playlist.csv"
 EXPIRED = "Spotify sign-in expired: run python3 sync/authorize.py, then re-run this job"
@@ -119,6 +120,9 @@ def urllib_transport(method, url, headers, body):
             return response.status, dict(response.headers.items()), response.read()
     except urllib.error.HTTPError as e:  # 400, 404 and 429 are answers the caller handles
         return e.code, dict(e.headers.items()), e.read()
+    except OSError as e:  # no answer at all: offline, DNS, timeout, reset; the text names no query or body
+        target = urllib.parse.urlparse(url)
+        raise SpotifyError(f"{method} {target.netloc}{target.path}: {getattr(e, 'reason', e)}") from None
 
 
 def _json(raw: bytes) -> dict:
@@ -129,17 +133,23 @@ def _json(raw: bytes) -> dict:
     return data if isinstance(data, dict) else {}
 
 
-def access_token(client_id: str, client_secret: str, refresh_token: str, transport: Transport) -> tuple[str, bool]:
-    """Return an access token and whether Spotify also sent a new refresh token."""
+def token_request(client_id: str, client_secret: str, form: dict, transport: Transport) -> dict:
+    """POST a grant to Spotify's token endpoint and return the reply, which carries an access token."""
     basic = base64.b64encode(f"{client_id}:{client_secret}".encode()).decode()
     headers = {"Authorization": f"Basic {basic}", "Content-Type": "application/x-www-form-urlencoded"}
-    body = urllib.parse.urlencode({"grant_type": "refresh_token", "refresh_token": refresh_token}).encode()
-    status, _, raw = transport("POST", TOKEN_URL, headers, body)
+    status, _, raw = transport("POST", TOKEN_URL, headers, urllib.parse.urlencode(form).encode())
     data = _json(raw)
     if status == 400 and data.get("error") == "invalid_grant":
         raise SignInExpired
     if status != 200 or "access_token" not in data:
-        raise SpotifyError(f"token request failed: HTTP {status} {data.get('error', '')}".rstrip())
+        reason = " ".join(str(data[k]) for k in ("error", "error_description") if isinstance(data.get(k), str))
+        raise SpotifyError(f"token request failed: HTTP {status} {reason}".rstrip())
+    return data
+
+
+def access_token(client_id: str, client_secret: str, refresh_token: str, transport: Transport) -> tuple[str, bool]:
+    """Return an access token and whether Spotify also sent a new refresh token."""
+    data = token_request(client_id, client_secret, {"grant_type": "refresh_token", "refresh_token": refresh_token}, transport)
     return data["access_token"], data.get("refresh_token") not in (None, refresh_token)
 
 
@@ -220,9 +230,8 @@ def describe(edits: list[Remove | Add | Move], target: list[str]) -> list[str]:
         if isinstance(edit, Remove):
             groups.append([f"removed: {u}" for u in edit.uris])
         elif isinstance(edit, Add):
-            end = edit.position + len(edit.uris)
-            groups.append([f"added at {position[u]}: {u}" for u in after[edit.position : end]])
-            del after[edit.position : end]
+            groups.append([f"added at {position[u]}: {u}" for u in edit.uris])
+            del after[edit.position : edit.position + len(edit.uris)]
         else:
             at = edit.insert_before - 1 if edit.insert_before > edit.range_start else edit.insert_before
             uri = after.pop(at)
@@ -239,7 +248,7 @@ def sync(client: Client, playlist_id: str, target: list[str], *, dry_run: bool, 
     if removals > max_removals:
         raise SpotifyError(
             f"{removals} removals exceed the limit of {max_removals}; nothing was changed. "
-            f"Re-run with --max-removals {removals} if they are intended"
+            f"If they are intended, run the sync workflow by hand with max_removals {removals} (or --max-removals {removals})"
         )
     if not dry_run:
         for edit in edits:
@@ -250,7 +259,7 @@ def sync(client: Client, playlist_id: str, target: list[str], *, dry_run: bool, 
 def main(argv=None, environ=os.environ) -> int:
     parser = argparse.ArgumentParser(description="Make the Spotify playlist match playlist.csv.")
     parser.add_argument("--dry-run", action="store_true", help="plan and report, change nothing")
-    parser.add_argument("--max-removals", type=int, default=10, help="most removals one run may make (default 10)")
+    parser.add_argument("--max-removals", type=int, default=MAX_REMOVALS, help=f"most removals one run may make (default {MAX_REMOVALS})")
     args = parser.parse_args(argv)
 
     missing = [name for name in SECRET_VARS if not environ.get(name)]

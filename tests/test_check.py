@@ -1,14 +1,16 @@
 import csv
 import json
+import urllib.error
+from unittest import mock
 
 import pytest
 
 import check
 from playlist import HEADER
-from spotify import SpotifyError
+from spotify import SpotifyError, urllib_transport
 
 OEMBED = "https://open.spotify.com/oembed?url=spotify:track:"
-GUARD = "this would remove 11 tracks; the sync stops above 10 — merge, then run the sync by hand with max_removals"
+WARNING = "this would remove 11 tracks; the sync stops above 10 — merge, then run the sync by hand with max_removals 11"
 
 
 def tid(n):
@@ -133,12 +135,14 @@ def test_one_insert_near_the_top_is_one_add_and_no_moves(files, summary):
     assert lines == ["```", f"added at 3: spotify:track:{tid(2)}", "```"]
 
 
-def test_eleven_removals_fail_with_the_guard_message(files, summary, capsys):
+def test_eleven_removals_warn_and_do_not_fail(files, summary, capsys):
     ids = [tid(i) for i in range(500)]
     head, base = files(ids, ids + [tid(i) for i in range(500, 511)])
-    assert run(head, base) == 1
-    assert GUARD in capsys.readouterr().err
-    assert summary.read_text().count("removed:") == 11
+    assert run(head, base) == 0
+    assert f"::warning file=playlist.csv::{WARNING}" in capsys.readouterr().out.splitlines()
+    text = summary.read_text()
+    assert text.count("removed:") == 11
+    assert text.endswith(f"```\n\n{WARNING}\n")
 
 
 def test_ten_removals_pass(files, summary):
@@ -165,7 +169,7 @@ def test_head_problems_fail_and_skip_lookups_and_planning(files, summary, capsys
     assert not summary.exists()
 
 
-def test_a_malformed_head_row_is_a_problem_not_a_traceback(tmp_path, files, summary, capsys):
+def test_a_malformed_head_row_is_a_problem_not_a_traceback(files, summary, capsys):
     ids = [tid(i) for i in range(500)]
     head, base = files(ids, ids)
     with open(head, "a", encoding="utf-8") as f:
@@ -180,3 +184,11 @@ def test_the_summary_goes_to_stdout_without_github_step_summary(files, monkeypat
     head, base = files(ids, ids)
     assert run(head, base) == 0
     assert capsys.readouterr().out.strip() == "no changes"
+
+
+def test_a_network_failure_is_one_error_line_and_exit_1(files, summary, capsys):
+    ids = [tid(i) for i in range(500)]
+    head, base = files(ids, ids[:2] + ids[3:])
+    with mock.patch("urllib.request.urlopen", side_effect=urllib.error.URLError("offline")):
+        assert run(head, base, urllib_transport) == 1
+    assert capsys.readouterr().err == "error: GET open.spotify.com/oembed: offline\n"

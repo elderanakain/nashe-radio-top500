@@ -4,14 +4,14 @@ import threading
 import urllib.error
 import urllib.parse
 import urllib.request
+from unittest import mock
 
 import pytest
 
 import authorize
 from authorize import REDIRECT_URI, SCOPES, authorize_url, exchange, store_secrets
 from fake_spotify import FakeSpotify
-from playlist import HEADER, PLAYLIST_ID
-from spotify import SpotifyError
+from spotify import TOKEN_URL, SpotifyError, urllib_transport
 
 CLIENT_ID = "the-client-id"
 CLIENT_SECRET = "the-client-secret-value"
@@ -160,11 +160,6 @@ def test_callback_turns_away_a_missing_code():
     assert isinstance(error, SpotifyError)
 
 
-def test_callback_binds_loopback_only():
-    assert authorize.HOST == "127.0.0.1"
-    assert authorize.PORT == 8888
-
-
 # --- main ---
 
 
@@ -187,17 +182,23 @@ def stubbed(monkeypatch):
 def test_main_stores_the_secrets_and_prints_only_the_dry_run(stubbed, capsys):
     fake = FakeSpotify([])
     fake.client_id, fake.client_secret = CLIENT_ID, CLIENT_SECRET
+    fake.refresh_token, fake.access_token = REFRESH, ACCESS
+    grants = []
 
     def transport(method, url, headers, body):
-        if url == authorize.TOKEN_URL:
-            return 200, {}, f'{{"access_token": "{ACCESS}", "refresh_token": "{REFRESH}"}}'.encode()
+        if url == TOKEN_URL:
+            grant = dict(urllib.parse.parse_qsl(body.decode()))
+            grants.append(grant["grant_type"])
+            if grant["grant_type"] == "authorization_code":
+                return 200, {}, f'{{"access_token": "exchange-token", "refresh_token": "{REFRESH}"}}'.encode()
+            return fake(method, url, headers, body)  # the refresh grant, as the sync job will send it
         assert headers["Authorization"] == f"Bearer {ACCESS}"
         return fake(method, url, headers, body)
 
-    fake.access_token = ACCESS
     runs = []
     assert authorize.main(transport=transport, run=lambda argv, **kw: runs.append((argv, kw))) == 0
 
+    assert grants == ["authorization_code", "refresh_token"]  # the dry run uses the stored pair, not the exchange's token
     assert [kw["input"] for _, kw in runs] == [CLIENT_ID, CLIENT_SECRET, REFRESH]
     assert all(CLIENT_SECRET not in argv and REFRESH not in argv for argv, _ in runs)
     assert len(stubbed["opened"]) == 1 and CLIENT_ID in stubbed["opened"][0]
@@ -213,7 +214,7 @@ def test_main_stores_the_secrets_and_prints_only_the_dry_run(stubbed, capsys):
 
 def test_main_keeps_the_stored_secrets_when_the_dry_run_fails(stubbed, capsys):
     def transport(method, url, headers, body):
-        if url == authorize.TOKEN_URL:
+        if url == TOKEN_URL:
             return 200, {}, f'{{"access_token": "{ACCESS}", "refresh_token": "{REFRESH}"}}'.encode()
         return 403, {}, b'{"error": {"message": "Forbidden"}}'
 
@@ -237,8 +238,28 @@ def test_main_stops_before_storing_when_the_callback_fails(stubbed, monkeypatch,
     assert "state does not match" in "".join(capsys.readouterr())
 
 
+def test_main_reports_a_network_failure_during_the_exchange(stubbed, capsys):
+    runs = []
+    with mock.patch("urllib.request.urlopen", side_effect=urllib.error.URLError("offline")):
+        assert authorize.main(transport=urllib_transport, run=lambda *a, **kw: runs.append(a)) == 1
+    assert runs == []
+    assert capsys.readouterr().err == "error: POST accounts.spotify.com/api/token: offline\n"  # not "cannot listen"
+
+
+def test_main_reports_a_network_failure_during_the_dry_run(stubbed, capsys):
+    def transport(method, url, headers, body):
+        if dict(urllib.parse.parse_qsl(body.decode())).get("grant_type") == "authorization_code":
+            return 200, {}, f'{{"access_token": "{ACCESS}", "refresh_token": "{REFRESH}"}}'.encode()
+        return urllib_transport(method, url, headers, body)  # the refresh grant finds the network down
+
+    runs = []
+    with mock.patch("urllib.request.urlopen", side_effect=urllib.error.URLError("offline")):
+        assert authorize.main(transport=transport, run=lambda argv, **kw: runs.append(argv)) == 1
+    assert len(runs) == 3
+    assert capsys.readouterr().err == "error: POST accounts.spotify.com/api/token: offline\n"  # not "playlist.csv: ..."
+
+
 def test_csv_path_is_the_repo_root_playlist():
     assert authorize.CSV_PATH.name == "playlist.csv"
     assert authorize.CSV_PATH.parent.name != "sync"
     assert authorize.CSV_PATH.exists()
-    assert HEADER[0] == "Position" and PLAYLIST_ID

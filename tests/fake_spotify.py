@@ -54,20 +54,11 @@ class FakeSpotify:
     API = "https://api.spotify.com/v1"
     TOKEN_URL = "https://accounts.spotify.com/api/token"
 
-    def __init__(
-        self,
-        items: list[str],
-        *,
-        playlist_id: str = PLAYLIST_ID,
-        client_id: str = "client-id-1d",
-        client_secret: str = "client-secret-s3cr3t",
-        refresh_token: str = "refresh-token-r3fr3sh",
-        access_token: str = "access-token-4cc355",
-    ):
+    def __init__(self, items: list[str]):
         self.items = list(items)
-        self.playlist_id = playlist_id
-        self.client_id, self.client_secret = client_id, client_secret
-        self.refresh_token, self.access_token = refresh_token, access_token
+        self.playlist_id = PLAYLIST_ID
+        self.client_id, self.client_secret = "client-id-1d", "client-secret-s3cr3t"
+        self.refresh_token, self.access_token = "refresh-token-r3fr3sh", "access-token-4cc355"
         self.invalid_grant = False  # the token endpoint answers 400 invalid_grant
         self.new_refresh_token: str | None = None  # sent back with the access token
         self.throttle = 0  # the next this-many playlist requests answer 429

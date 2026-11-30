@@ -11,6 +11,7 @@ from fake_spotify import FakeSpotify, apply
 from playlist import HEADER, PLAYLIST_ID
 from spotify import Client, SignInExpired, SpotifyError, access_token, describe, plan, sync
 
+REAL_TRANSPORT = spotify.urllib_transport  # the env fixture replaces it on the module
 EXPIRED = "Spotify sign-in expired: run python3 sync/authorize.py, then re-run this job"
 
 
@@ -248,6 +249,17 @@ def test_urllib_transport_returns_http_errors_as_values():
     assert request.get_header("Authorization") == "Bearer t"
 
 
+@pytest.mark.parametrize("failure", [urllib.error.URLError("offline"), TimeoutError("timed out"), ConnectionResetError("reset")])
+def test_urllib_transport_turns_a_network_failure_into_a_spotify_error(failure):
+    url = "https://api.spotify.com/v1/playlists/p/items?limit=50&access_token=hush"
+    with mock.patch("urllib.request.urlopen", side_effect=failure):
+        with pytest.raises(SpotifyError) as e:
+            spotify.urllib_transport("POST", url, {}, b"secret-body")
+    text = str(e.value)
+    assert text.startswith("POST api.spotify.com/v1/playlists/p/items: ")
+    assert "hush" not in text and "secret-body" not in text
+
+
 # --- main ---
 
 SECRETS = ("client-secret-s3cr3t", "refresh-token-r3fr3sh", "access-token-4cc355", "rotated-refresh-n3w")
@@ -329,6 +341,14 @@ def test_main_refuses_a_csv_with_problems(env, capsys):
     assert spotify.main([], environ) == 1
     assert "expected 500 rows" in capsys.readouterr().err
     assert fake.requests == []
+
+
+def test_main_reports_a_network_failure_in_one_line(env, monkeypatch, capsys):
+    _, _, environ, _ = env
+    monkeypatch.setattr(spotify, "urllib_transport", REAL_TRANSPORT)
+    with mock.patch("urllib.request.urlopen", side_effect=urllib.error.URLError("offline")):
+        assert spotify.main([], environ) == 1
+    assert capsys.readouterr().err == "error: POST accounts.spotify.com/api/token: offline\n"
 
 
 def test_main_names_a_missing_variable(env, capsys):

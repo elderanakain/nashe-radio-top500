@@ -14,9 +14,8 @@ on:
         type: boolean
         default: false
       max_removals:
-        description: Most tracks this run may remove
+        description: Most tracks this run may remove (empty for the script's default)
         type: string
-        default: "10"
 
 concurrency:
   group: spotify-sync
@@ -31,6 +30,8 @@ jobs:
     environment: spotify
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
@@ -39,9 +40,10 @@ jobs:
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
           SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
-          MAX_REMOVALS: ${{ inputs.max_removals || '10' }}
+          MAX_REMOVALS: ${{ inputs.max_removals }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
-          flags=(--max-removals "$MAX_REMOVALS")
+          flags=()
+          if [ -n "$MAX_REMOVALS" ]; then flags+=(--max-removals "$MAX_REMOVALS"); fi
           if [ "$DRY_RUN" = true ]; then flags+=(--dry-run); fi
           python3 sync/spotify.py "${flags[@]}"

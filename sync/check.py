@@ -8,10 +8,9 @@ import os
 import sys
 
 import playlist
-from spotify import Remove, SpotifyError, Transport, describe, plan, urllib_transport
+from spotify import MAX_REMOVALS, Remove, SpotifyError, Transport, describe, plan, urllib_transport
 
 OEMBED = "https://open.spotify.com/oembed?url=spotify:track:"
-MAX_REMOVALS = 10  # what the sync allows without --max-removals
 
 
 def lookup(track_id: str, transport: Transport = urllib_transport) -> bool:
@@ -45,7 +44,7 @@ def main(argv=None, transport: Transport = urllib_transport) -> int:
     except (OSError, ValueError) as e:
         print(f"{args.base}: {e}", file=sys.stderr)
         return 1
-    # main's CSV may still hold cells that are not ids (such as "Removed by artist")
+    # only well-formed base ids count as known; any other cell (such as "Removed by artist") is not one
     base_rows = [row for row in base_rows if playlist.TRACK_ID.fullmatch(row.track_id)]
     known = {row.track_id for row in base_rows}
 
@@ -61,21 +60,21 @@ def main(argv=None, transport: Transport = urllib_transport) -> int:
 
     edits = plan(playlist.uris(base_rows), playlist.uris(rows))
     lines = describe(edits, playlist.uris(rows))
+    removals = sum(len(e.uris) for e in edits if isinstance(e, Remove))
+    note = []
+    if removals > MAX_REMOVALS:  # a warning, not a failure: the owner merges and runs the sync by hand
+        sentence = (
+            f"this would remove {removals} tracks; the sync stops above {MAX_REMOVALS} — "
+            f"merge, then run the sync by hand with max_removals {removals}"
+        )
+        print(f"::warning file=playlist.csv::{sentence}")
+        note = ["", sentence]
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as f:
-            f.write("\n".join(["```", *lines, "```"]) + "\n")
+            f.write("\n".join(["```", *lines, "```", *note]) + "\n")
     else:
-        print("\n".join(lines))
-
-    removals = sum(len(e.uris) for e in edits if isinstance(e, Remove))
-    if removals > MAX_REMOVALS:
-        print(
-            f"this would remove {removals} tracks; the sync stops above {MAX_REMOVALS} — "
-            "merge, then run the sync by hand with max_removals",
-            file=sys.stderr,
-        )
-        failed = True
+        print("\n".join([*lines, *note]))
     return 1 if failed else 0
 
 

@@ -4,7 +4,6 @@ Gets a Spotify refresh token through the Authorization Code flow, stores it and 
 GitHub environment secrets the sync job reads, then dry-runs the sync against the live playlist. Needs the `gh` CLI.
 """
 
-import base64
 import getpass
 import hmac
 import secrets
@@ -16,7 +15,19 @@ from collections.abc import Callable
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import playlist
-from spotify import CSV_PATH, SECRET_VARS, TOKEN_URL, Client, SpotifyError, Transport, _json, sync, urllib_transport
+from spotify import (
+    CSV_PATH,
+    MAX_REMOVALS,
+    SECRET_VARS,
+    Client,
+    SignInExpired,
+    SpotifyError,
+    Transport,
+    access_token,
+    sync,
+    token_request,
+    urllib_transport,
+)
 
 AUTHORIZE_URL = "https://accounts.spotify.com/authorize"
 HOST, PORT = "127.0.0.1", 8888  # the redirect URI registered in the Spotify app
@@ -33,13 +44,13 @@ def authorize_url(client_id: str, state: str) -> str:
 
 def exchange(code: str, client_id: str, client_secret: str, transport: Transport) -> dict:
     """Trade the authorization code for tokens; the reply carries both an access and a refresh token."""
-    basic = base64.b64encode(f"{client_id}:{client_secret}".encode()).decode()
-    headers = {"Authorization": f"Basic {basic}", "Content-Type": "application/x-www-form-urlencoded"}
-    body = urllib.parse.urlencode({"grant_type": "authorization_code", "code": code, "redirect_uri": REDIRECT_URI}).encode()
-    status, _, raw = transport("POST", TOKEN_URL, headers, body)
-    data = _json(raw)
-    if status != 200 or "access_token" not in data or "refresh_token" not in data:
-        raise SpotifyError(f"token request failed: HTTP {status} {data.get('error', '')}".rstrip())
+    form = {"grant_type": "authorization_code", "code": code, "redirect_uri": REDIRECT_URI}
+    try:
+        data = token_request(client_id, client_secret, form, transport)
+    except SignInExpired:  # invalid_grant here means Spotify refused the code
+        raise SpotifyError("Spotify refused the authorization code (invalid_grant); run the script again") from None
+    if "refresh_token" not in data:
+        raise SpotifyError("token request failed: the reply carries no refresh token")
     return data
 
 
@@ -105,10 +116,14 @@ def main(transport: Transport = urllib_transport, run: Callable = subprocess.run
     print(f"Opening the browser to sign in; if it does not open, visit:\n{url}")
     try:
         code = wait_for_callback(state, lambda: webbrowser.open(url))
-        tokens = exchange(code, client_id, client_secret, transport)
     except OSError as e:
         print(f"error: cannot listen on {HOST}:{PORT}: {e.strerror or e}", file=sys.stderr)
         return 1
+    except SpotifyError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    try:
+        tokens = exchange(code, client_id, client_secret, transport)
     except SpotifyError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
@@ -123,9 +138,14 @@ def main(transport: Transport = urllib_transport, run: Callable = subprocess.run
 
     try:
         _, rows = playlist.read(CSV_PATH)
-        lines = sync(Client(tokens["access_token"], transport), playlist.PLAYLIST_ID, playlist.uris(rows), dry_run=True, max_removals=10)
     except (OSError, ValueError) as e:
         print(f"playlist.csv: {e}", file=sys.stderr)
+        return 1
+    try:  # the stored secrets are used here the way the sync job will use them
+        token, _ = access_token(client_id, client_secret, tokens["refresh_token"], transport)
+        lines = sync(Client(token, transport), playlist.PLAYLIST_ID, playlist.uris(rows), dry_run=True, max_removals=MAX_REMOVALS)
+    except SignInExpired:
+        print("error: Spotify refused the stored refresh token; run the script again", file=sys.stderr)
         return 1
     except SpotifyError as e:
         print(f"error: {e}", file=sys.stderr)
