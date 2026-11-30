@@ -30,3 +30,7 @@ For the owner.
 2. From the repo root, run `python3 sync/authorize.py`. It needs the GitHub CLI (`gh`) signed in to the repo owner's account. It asks for the app's client id and secret and opens Spotify's page. After you approve, the browser can't connect to 127.0.0.1: paste its address into the terminal, and the script stores the secrets. Then run the Sync playlist workflow with dry_run ticked to see the plan.
 
 The sign-in lasts 6 months. When a sync fails with "Spotify sign-in expired", run the command again, then re-run the latest sync.
+
+## License
+
+The scripts and workflows are under the [MIT License](LICENSE). The chart itself is Nashe Radio's; this repo matches it to Spotify tracks.
