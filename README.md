@@ -9,5 +9,24 @@ Nashe Radio's chart of its 500 best songs, voted by its listeners, matched to Sp
 
 - **Position** — the song's place in the chart.
 - **Original song** — artist and title as the chart lists them.
-- **Spotify song** — the track used on Spotify. `(S)` marks a substitute: another recording of the song (a live version or another artist's) in place of the chart's.
-- **Spotify song id** — the track id; the track is at `https://open.spotify.com/track/<id>`. `Removed by artist` marks the four songs whose artist took them off Spotify; they have no track.
+- **Spotify song** — the track used on Spotify. `(S)` marks a substitute: another recording of the song (a live version or another artist's) in place of the chart's. `Removed by artist` marks the four songs whose artist took them off Spotify; the playlist keeps them, greyed out.
+- **Spotify song id** — the track id; the track is at `https://open.spotify.com/track/<id>`.
+
+Some tracks don't play in some countries. They stay in the list.
+
+## Proposing a change
+
+Edit `playlist.csv` in a pull request. Keep one row per song, positions 1 to 500 and the header.
+
+The check runs and shows what would change on Spotify. The owner merges. The Spotify playlist then follows the CSV and changes only what differs, so unchanged tracks keep their date added.
+
+A change that removes more than 10 tracks is held back until the owner runs the sync by hand.
+
+## Setup
+
+For the owner.
+
+1. Create an app at <https://developer.spotify.com/dashboard> with the Web API and the redirect URI `http://127.0.0.1:8888/callback`. The account needs Spotify Premium for an app in development mode.
+2. From the repo root, run `env -u GITHUB_TOKEN python3 sync/authorize.py` and approve on Spotify's page. It stores the secrets and shows a dry run.
+
+The sign-in lasts 6 months. When a sync fails with "Spotify sign-in expired", run the command again and re-run the job.
