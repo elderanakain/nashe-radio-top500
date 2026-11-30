@@ -1,0 +1,501 @@
+Position,Original song,Spotify song (S for substituted),Spotify song id
+1,Король и Шут - Лесник,Korol i Shut - Лесник,2sxdC5eX9f5VmtDsb857Sg
+2,Кино - Группа Крови,Kino - Группа крови,0qlCTm0U6Jcgx29HEYIXrg
+3,Наутилус Помпилиус - Я Хочу Быть с Тобой,Nautilus Pompilius - Я хочу быть с тобой,1VqHKC0P3LxBmyl3HFBEXH
+4,Кипелов - Я свободен,Kipelov - Я свободен,7bd0DOa2uuZHx3oYebCKk8
+5,Мельница - Дорога Сна,Melnitsa - Дорога сна,4ZEX60W4I7ONVB5X83KAvo
+6,Ария - Беспечный Ангел,Aria - Беспечный ангел,11s2w6ITKTKH4JGwoUKhCo
+7,АлисА - Трасса Е-95,Alisa - Трасса Е-95,3cdldkdhxN7Ce4whLfl2l0
+8,Сплин - Выхода Нет,Splean - Выхода нет,5eGeIWhWdLFlbCiuROoFwD
+9,Земфира - Хочешь,Zemfira - Хочешь?,3Zvo4oKr1SRCIgfmHAuQlA
+10,Оргия Праведников - Наша родина – СССР,Оргия Праведников - Наша Родина — СССР,2S9gdYG9TrbAzaNEjg3RBr
+11,Louna - Мама,Louna - Мама,3Izgyp8a1lhHMSYYF2a2ej
+12,Lumen - Сид и Нэнси,Lumen - Sid & Nancy,1tb8kyPeF4k7i6LFpEw5p1
+13,Агата Кристи - Как На Войне,Agatha Christie - Как на войне,5gJu90j88jM9QhY10el7Bm
+14,Ночные снайперы - 31-ая весна,Nochnye Snaipery - 31 весна,04pWQq4B3EjMi5BsvubcjX
+15,Би-2 - Полковнику Никто Не Пишет,Bi-2 - Полковнику никто не пишет,7a2tITrS5LZtlefeZscRFf
+16,DDT - Это Всё...,DDT - Это всё,74iY6hX5yDlnogEAvXBzQe
+17,Кино - Звезда По Имени Солнце,Kino - Звезда по имени Солнце,4g87T7h8coshsA1zJjFFbG
+18,Мельница - Волкодав,Melnitsa - Волкодав,18XVjKPXY8gy74VXW8K4E7
+19,Король и Шут - Прыгну со скалы,Korol i Shut - Прыгну со скалы,7yKjpyCWvuVGtvvD2uA1S7
+20,Louna - Сделай громче,Louna - Сделай громче!,1eSF5AeZViheJQG4eEpze4
+21,АлисА - Качели,Alisa - Качели,44OTO21cC9NxS36hNLLH4W
+22,Ария - Потерянный Рай,Aria - Потерянный рай,0pyIVRBrW0MvWlZEZ37NA6
+23,Ляпис Трубецкой - Я верю,Lyapis Trubetskoy - Я Верю,3wgyRYGN3av6Wh1oncaeNn
+24,Король и Шут - Проклятый старый дом,Korol i Shut - Проклятый старый дом,7LuVQtHLn2LHzMXIEclScW
+25,Кино - Хочу Перемен,"Kino, Viktor Tsoi - Хочу перемен",6L5iRhYgVPaEFqmGaVxWrN
+26,Мельница - Невеста полоза,Melnitsa - Невеста Полоза,0RtHAyHff2NLxdXRlhr7AS
+27,DDT - Что Такое Осень,DDT - Что такое осень,4GpN14TnR5kMxwh25bAqXV
+28,Земфира - Искала,Zemfira - Искала,4m81JBEYBpyKTaUsJdDMr9
+29,Ария - Улица Роз,Aria - Улица роз,5s3UffW7ysKvNNDPdtoU1m
+30,Агата Кристи - Сказочная Тайга,Agatha Christie - Сказочная тайга,6HkgazLHTC6HK3H9dW5Cig
+31,ЧайФ - Никто Не Услышит,Chaif - Ой-йо,61cdX2MbakKWB0fHQNwAI1
+32,Би-2 и Юлия Чичерина - Мой рок-н-ролл,(S) Мой рок-н-ролл - Live,6iCOfiOajtFWvcZdWe7vc9
+33,Сплин - Моё сердце,Splean - Моё сердце,5M3OJokRysqWyo1ewy8Yox
+34,Кино - Пачка Сигарет,Kino - Пачка сигарет,7nzMU6ive8Zpv6Puqid46W
+35,Мельница - Дороги,Melnitsa - Дороги,6pKLfTjIwOLBUQm1e5Btcn
+36,Король и Шут - Мёртвый анархист,Korol i Shut - Мёртвый анархист,6hk4sQyoeF4ZA3rzGDRAV8
+37,Ночные снайперы - Катастрофически,Nochnye Snaipery - катастрофически,50hKTnCTUa4sLSr1ZQlnxQ
+38,Сплин - Романс,Splean - Романс,06vtYdnH8J9ItrbEc75YcI
+39,Наутилус Помпилиус - Крылья,Nautilus Pompilius - Крылья,6dbSNKrEyT6rYMGiDdIOBa
+40,Агата Кристи - Опиум Для Никого,Agatha Christie - Опиум для никого,6RugsMQXRQXzXCqLjNWJzi
+41,DDT - Песня о свободе,DDT - Песня о свободе,2vBpv6UgqUYcA6QCMUzyEE
+42,Мумий тролль - Владивосток 2000,Mumiy Troll - Владивосток 2000,2ffR5yNjPz8pBm3LkCs01k
+43,Смысловые Галлюцинации - Вечно Молодой,Smyslovye Gallyutsinatsii - Вечно молодой,6u4MWcBPJ3E4jIB0xXKlmi
+44,Пилот - Ч / б,Pilot - Ч/Б,3Zy7aS3KQJRu7Te7y9COb7
+45,Би-2 - Серебро,Bi-2 - Серебро,1bHDVFIQ2EVwpIluLN1Cd7
+46,Океан Ельзи - Без Бою,Okean Elzy - Без бою,4SWTa769Q6rVsEpbV7aUpY
+47,Наутилус Помпилиус - Дыхание,Nautilus Pompilius - Дыхание,7emNVfG9YB2CMUuXFeK9qP
+48,Земфира - Аривидерчи,Zemfira - Ариведерчи,0Dkrpy1igf5ufo4hHgTkcz
+49,Кино - Последний Герой,"Kino, Viktor Tsoi - Последний герой",0sU2wtqFXoQntp0tPH5IoU
+50,Ария - Осколок льда,Aria - Осколок Льда,4GDoTz8ymVxzu1QHk7uLEp
+51,АлисА - Крещение,Alisa - Крещение,4gqCQaOcFAyAKoxfOrIdY9
+52,Сплин - Орбит Без Сахара,Splean - Орбит без сахара,0pe5DxAMLO9OnD9bUGzZx4
+53,Аквариум - Город Золотой,"Aquarium - Город золотой, Ч. 1",1LbgQYFLNpNGmD5lSs3yC4
+54,Сплин и Би-2 - Феллини,Splean - Феллини,7x5Xfl07ezxdJZmpJHQAQ3
+55,Тараканы! - Я Смотрю На Них,Tarakany! - Я смотрю на них,0PzOUmuRASb3HPp5xEVpUy
+56,Слот - Одинокие люди,Slot - Одинокие Люди,0prjYnh0p21ixgtP0zgfYs
+57,Ленинград - WWW,Leningrad - WWW,3Ie4oFoYthm1Vuxnd8pgjK
+58,Би-2 - Варвара,Bi-2 - Варвара,3XoFQdFLGM1vBsFeP621DA
+59,СерьГа - А Что Нам Надо,SerGa - А что нам надо,7egJEJuHshMirpaluiEyDm
+60,Король и Шут - Танец злобного гения,Korol i Shut - Танец злобного гения,0ct6hWc6SlVl6tSfRS8r2R
+61,Пилот - Звери,Pilot - Звери,7ahdlYClNH53SWh8IHcukJ
+62,Ляпис Трубецкой - Капитал,Lyapis Trubetskoy - Капитал,59lbVdabKf6dovhIecVeAP
+63,Ария - Колизей,Aria - Колизей,6ykNjKBiOk9Zb3WjsV4xFt
+64,Пикник - Египтянин,Piknik - Египтянин,5U6ZEHMXwEroIYtaQt9Bj5
+65,Ночные снайперы - Ты Дарила Мне Розы,Nochnye Snaipery - Ты дарила мне розы,17PefyVXznp7sSmtsLmkXD
+66,Мельница - Ночная кобыла,Melnitsa - Ночная кобыла,28WvEHPCE5XgIiIGMHJL3v
+67,Юта - Жили-были,Yuta - Жили-были,06qY9Sm8l9OEhv2wghbDen
+68,Кукрыниксы - Хрустальный мир,Kukryniksy - Хрустальный мир,5oFweF4xlrtLtjh3AZ3NVA
+69,Сурганова и оркестр - Мураками,Surganova & Orkestr - Мураками,0iIIOORBt9Rt1vNWP2aVBn
+70,Пилот - Шнурок,Pilot - Шнурок,7CXB1ehSQCt70VKaYzfVU7
+71,7Б - Молодые Ветра,7B - Молодые ветра,6xwpCu2df9v8zozrRwSnC6
+72,Земфира - Без шансов,Zemfira - Без шансов,1q1N6POT6WSQ3xpEqiI5V9
+73,Танцы Минус - Город,Tantsy Minus - Город,2lA2TNRK4wr7CeBFNmiRuf
+74,Король и Шут - Воспоминания о былой любви,Korol i Shut - Воспоминания о былой любви,4vsCJgcrklpegTcZvRLSYH
+75,Ленинград - Супер Гуд,Leningrad - Супергуд - Инструментальная версия,7rbHk7GMHB80mprpWzBjDl
+76,Браво - Любите Девушки,"Bravo - Любите, девушки",71igYoegsOMohutW0hn520
+77,Мельница - Контрабанда,Melnitsa - Контрабанда,7jrAeSgu6KeR0cPZxAkDXG
+78,Lumen - Гореть,Lumen - Гореть,4ZSN1BzkzEuLNN8ysz4bxF
+79,Пилот - Рок,Pilot - Рок,24tBN05geNYtG9LB6q8N7r
+80,Земфира - Бесконечность,Zemfira - Знак бесконечность,1z9MKbbqDIUGn1zhJTqBnA
+81,Ария - Воля И Разум,Aria - Воля и разум,6cnnTguQw5yBIBkTzRjq5T
+82,АлисА - Веретено,Alisa - Веретено,60pE070nHOhCmposRCqHNR
+83,Мельница - Ворожи,Melnitsa - Ворожи,6zp7nfAz8NJpRlPslPM4VQ
+84,Король и Шут - Ром,Korol i Shut - Ром,3ewCtWFgebnehYklFuwUgZ
+85,Сплин - Остаёмся Зимовать,Splean - Остаёмся зимовать,43wRpmuf20UPAZLAqooho5
+86,Ляпис Трубецкой - Шут,Lyapis Trubetskoy - Шут,5TFkD2af95qePKHB5kFZr5
+87,Наутилус Помпилиус - Скованные Одной Цепью,Nautilus Pompilius - Скованные одной цепью,7oNmc0UeW1k06uXdWKYJjz
+88,Кино - Когда Твоя Девушка Больна,"Kino, Viktor Tsoi - Когда твоя девушка больна",7hdUP0ohq89uEKw0xchIXX
+89,Агата Кристи - Ковёр-Вертолёт,Agatha Christie - Ковер-вертолет,69z2YhCmHf8r0zmeoudGO9
+90,Чиж & Co - О Любви,Chizh & Co - О Любви,5qxMrhiZ9uYTkgcf1VSMhJ
+91,Пикник - Королевство Кривых,Piknik - Королевство Кривых,2UZmFCp5Ue0cMpE9KpKAFw
+92,Земфира - До Свиданья,Zemfira - до свидания...,7Dsq8i53XzxYfeQuezLkYG
+93,DDT - Осень,DDT - В последнюю осень,0h5jFEsJWx3OPXXgFWhGQY
+94,Земфира - Ромашки,Zemfira - Ромашки,3EwWB7HxAIFVloXDApQ8kL
+95,Король и Шут - Медведь,Korol i Shut - Медведь,6d9VxvCBRTNHxGqHKlnG1o
+96,Сплин - Новые люди,Splean - Новые люди,2YmCG6bWQO88azevWQI3WU
+97,Кипелов - Я здесь,Kipelov - Я здесь,4Hw4lGR25YaVpxrFiaHzUV
+98,Сурганова и оркестр - Белая песня,Surganova & Orkestr - Белая (bonus track) - bonus track,0xDu3J2CfSQCdrnyG1Gf4l
+99,Агата Кристи - Чёрная Луна,Agatha Christie - Чёрная луна,1xVgaF9KIikpDwllCr14rb
+100,Ария & U.D.O. - Штиль,Aria - Штиль,5JwKVhRgqhudGLUDsfz40J
+101,Мельница - Рапунцель,Melnitsa - Рапунцель,25jnjtL8gbajFSyVrmN9Tu
+102,Король и Шут - Счастье,Korol i Shut - Счастье,1MYXR3Udnp04KDOUrInSbm
+103,DDT - В Последнюю Осень,DDT - В последнюю осень,2RFcTyJTeB6pRlO7EQeuIF
+104,Кукрыниксы - Никто,Kukryniksy - Никто,2UV33gbC42iRdGxLzLeDYU
+105,Lumen - Сколько?,Lumen - Сколько,2vPnbgBJXy8yiiLXvFWg7L
+106,Сурганова и оркестр - Корабли,Surganova & Orkestr - Корабли,31jG9FiawcDrcuENwWu4wW
+107,Ария - Возьми мое сердце,Aria - Возьми Мое Сердце,76WFW0B8rtMUKLdhtjrino
+108,DDT - Родина,DDT - Родина,0S9AYGXX4c7Oieyqg0oPuq
+109,Ночные снайперы - Асфальт,Nochnye Snaipery - асфальт,2VQxuD46ztfNorqseN304q
+110,ЧайФ - Оранжевое Настроение,Chaif - Оранжевое настроение,1jLpUz746hRmNi5FRCoMc1
+111,Ноль - Человек и Кошка,Nol - Человек и кошка,5l7TSUNrjx52jOctJe7oVf
+112,Король и Шут - Марионетки,Korol i Shut - Марионетки,6foVtrvOn9rCzk49oSn6CR
+113,Кино - В Наших Глазах,"Kino, Viktor Tsoi - В наших глазах",170IBvBhiYynzVTY2zWt0m
+114,Земфира - Спид,Zemfira - СПИД,7KLzfPHk2DX4AjYBO9XsdF
+115,ЧайФ - Аргентина-Ямайка 5:0,Chaif - Аргентина-Ямайка – 5:0,1wSycep3vE7qzdKarMrSJr
+116,Кипелов - Вавилон,Kipelov - Вавилон,0iclldFtVfgv31HhlwMQnQ
+117,Чиж & Co - Вечная Молодость,Chizh & Co - Вечная Молодость,7h7LZc2hF9LpCk4UywDEeY
+118,Тараканы! и Лусинэ Геворкян - Пять слов,"Tarakany!, Лусинэ Геворкян - Пять слов",193fueojsJ0uLtMMWDXuj2
+119,Сплин - Дочь самурая,Splean - Дочь самурая,7aOVkfwiNeX4ndOkvkxaYY
+120,Пикник - Иероглиф,Piknik - Пикник,3gg5pQ0oZvjtB6Kg4gldqS
+121,Гарик Сукачев и Неприкасаемые - Моя Бабушка Курит Трубку,"Garik Sukachov, Неприкасаемые - Моя бабушка курит трубку",0w7tVUJduHUGNsvEvt1ymu
+122,ЧайФ - Вольный Ветер,"Chaif, Ансамбль ""Изумруд"" - Вольный ветер",3nTpaSwmGtBpBN90IEavOZ
+123,DDT - Просвистела,DDT - Просвистела,4XUNnKwmsWqxLjns9I4Ho6
+124,Король и Шут - На краю,Korol i Shut - На краю,6Zp10yO2NTGdDDPhhH4rFI
+125,Lumen - Прости,Lumen - Прости,2g2yGCs2gqR0QnNzMQf1LA
+126,Крематорий - Маленькая Девочка,Krematorij - Маленькая девочка,4KFp6IgVojalpzmLlQwaKz
+127,Мельница - Травушка,Melnitsa - Травушка,7idfjblp9PZzJ3QoZitn0f
+128,Сплин - Весь Этот Бред,Splean - Весь этот бред,11jNREQU3a7S0iGKm8gTjV
+129,Ляпис Трубецкой - Танцуй,Lyapis Trubetskoy - Танцуй,4hH2NYdjFjoTcRt8qaL1qQ
+130,Браво - Этот Город,Bravo - Этот город,12ELzrXluYapL20Uxqb45o
+131,Машина Времени - Однажды Мир Прогнётся Под Нас,Mashina Vremeni - Однажды мир прогнётся под нас,0gqz7hMhKMTgt38Ckj2tlk
+132,"Бригадный подряд, Михаил Горшенев, Илья Черт, Алексей Горшенев - Питер рок-н-ролл",Brigadniy Podryad - Питер рок-н-ролл,7M83GapL78WmsVVUDgfIaM
+133,ЧайФ - Поплачь о Нём,Chaif - Поплачь о нём,7LmtyYyX1k0k9FUH74Zb1V
+134,Северный флот - Стрелы,Severny Flot - Стрелы,2spApqQuKGCrmbA6738Nt2
+135,Король и Шут - Дагон,Korol i Shut - Дагон,1QNp0OfwoPYhQq1fXYI2Wm
+136,Мельница - Далеко,Melnitsa - Далеко,2LIt7fnDf7CGArvOrnCh5Y
+137,Кино - Попробуй Спеть Вместе Со Мной,Kino - Попробуй спеть вместе со мной,0ULS6AtzBmgJ3ISmuJtihf
+138,Земфира - Созрела,Zemfira - Созрела,56pwd9jwyE7vysnVEMUmRe
+139,Ария - Там высоко,Aria - Там Высоко,0p7AgKyXcVeeoAZHoOtrd1
+140,КняZz - В пасти темных улиц,KnyaZz - В пасти темных улиц,5brUVhJW492acBqPgSWv0N
+141,Смысловые Галлюцинации - Зачем Топтать Мою Любовь,Smyslovye Gallyutsinatsii - Зачем топтать мою любовь,5jtLnkHFDkqYuPPfA2d7OR
+142,Тараканы! - Кто-то Из Нас Двоих,Tarakany! - Кто-то из нас двоих,6Y8Bgw1Lu3pmSEPSb8jIYx
+143,Наутилус Помпилиус - Последнее Письмо,Nautilus Pompilius - Последнее письмо (Гудбай Америка),4K5XNMeoQgV2YZhDlXUPfj
+144,Пикник - Кукла с человеческим лицом,Piknik - Кукла с человеческим лицом,3IgmHoKcE8RskxHsGKpYsY
+145,Lumen - Не спеши,Lumen - Не спеши,2vZfLEkNhBJiZiAMAe5irD
+146,Сурганова и оркестр - Ангел Седой,Surganova & Orkestr - Ангел седой,0HDCYtXF6VVyAmVwS6nLjO
+147,Мумий тролль - Медведица,Mumiy Troll - Медведица,1RsRpTyzpmz554dQvhJQYz
+148,Пикник - Говорит и Показывает,Piknik - Говорит и показывает,5NCdJodMMmCqa1IWVIOneU
+149,Земфира - Синоптик,Zemfira - Синоптик,3l4z2PVuZZKXeQoq9v6h5m
+150,Король и Шут - Возвращение колдуна,Korol i Shut - Возвращение колдуна,70p1K1roUQD8FIlt2iMGga
+151,Ю-Питер - Девушка По Городу,Vyacheslav Butusov - Девушка по городу,5v5M5scxhWahCHOE1Pz3zC
+152,Сплин - Время назад,"Splean - Время, назад!",5ZxxYMQRGkqdGG9grdxERS
+153,Мураками - Нулевой Километр,Murakami - Нулевой километр,3pBdjubprtUeLaXYsRPA59
+154,Пилот - Братишка,Pilot - Братишка,1oL3A9xDUc9VTmWZXEthwZ
+155,Машина Времени - Поворот,Mashina Vremeni - Поворот,0WSeqoAtxc3vmvupvACRSK
+156,Ногу Свело! - Хару Мамбуру,Nogu Svelo! - Хару Мамбуру,1JTjhzLXVlDGqyDEFkt3CY
+157,Пикник - Немного Огня,Piknik - Пол и потолок,0aEAa3TaOiDzKMV7rHgxlC
+158,Кино - Мама-Анархия,"Kino, Viktor Tsoi - Мама-анархия",5bhAISIu6CcxDRco9bYQRj
+159,"Ундервуд - Гагарин, Я Вас Любила","Undervud - Гагарин, я вас любила",19xd8PjogQWkbzAetUUeiR
+160,Lumen - Не надо снов,Lumen - Не Надо Снов,0T40jnDfNKfzRWWOVncPUu
+161,Сплин - Бонни и Клайд,Splean - Бонни и Kлайд,6YILGxjgWVAE5HZl1dVQOC
+162,Король и Шут - Отражение,Korol i Shut - Отражение,0XhX56BiHaCvHZN6GFFdAB
+163,Кипелов - Дыхание последней любви,Kipelov - Дыхание последней любви,7cFteW8LkMsNpqVuBrlaqp
+164,Кукрыниксы - Движение,Kukryniksy - Движение,5moG700eip2VwAYOgKIMP1
+165,"Ночные снайперы - Поговори со мной, Ольга",Nochnye Snaipery - поговори со мной ольга!,7xJIQeEbwGNOnmv5uKnHt5
+166,КняZz - Человек-загадка,KnyaZz - Человек загадка,0mE2VpSSdsPi3ldq7XDYsW
+167,Пикник - Серебра,Piknik - Серебра!!!,7Mp9lbeVEGGAUOsdBnW4dl
+168,Сплин - Маяк,Splean - Маяк,6lhRNOlTpIISrkoB0rqvO7
+169,Юта - Хмель и Солод,Yuta - Хмель и солод,4Xw26eMgzw1wa9Gvsenesb
+170,Кипелов - Реки времён,Kipelov - Реки времён,2bQniNLNcV7q3wmmWvdusi
+171,Земфира - Мальчик,Zemfira - Мальчик,3sIICSJZtE4Y5g1ukZhkkR
+172,Крематорий - Безобразная Эльза,Krematorij - Безобразная Эльза,2FOe4Q7k7bA50w8c83Ey4m
+173,"Океан Ельзи - Там, Где Нас Нэма","Okean Elzy - Там, де нас нема",0GK24qA5JJJoTzcv2VIyNF
+174,Наутилус Помпилиус - Тутанхамон,Nautilus Pompilius - Тутанхамон,096ed4fk8ZWCw4YcTwZ5Ee
+175,ЧайФ - С Войны,Chaif - С войны,2LXkXolSp88pZECU2HQuqZ
+176,Мумий тролль - Утекай,Mumiy Troll - Утекай,4CO4nhpGDDw5RnKjB2DAXN
+177,"Тараканы! - То, Что Не Убивает Тебя","Tarakany! - То, что не убивает тебя",7rXJQc96Y1lstCrUUKsr1N
+178,Король и Шут - Джокер,Korol i Shut - Джокер,5hVsJCncRrWRgXtjGxEvst
+179,Ногу Свело! - Наши Юные Смешные Голоса,Nogu Svelo! - Наши юные смешные голоса,0jLyCYh76g9DRnZyh7XwDJ
+180,Пилот - Осень,Pilot - Осень,2yV4Q5orIiKQBziZOR22tY
+181,Сплин - Англо-Русский Словарь,Splean - Англо-русский словарь,4M8AXpTM35dTbi23PKnDlU
+182,Ночные снайперы - Южный полюс,Nochnye Snaipery - южный полюс,1omrfbLuzkG6GTNKlqK42p
+183,КняZz - Норманны,KnyaZz - Норманны,7if84oMzTym4xYjQwunnCf
+184,Смысловые Галлюцинации - Утром,Smyslovye Gallyutsinatsii - Утром,6fnTAfXLb274WdnVrxMlZl
+185,Машина Времени - Пока Горит Свеча,"Mashina Vremeni - Пока Горит Свеча - Из К/Ф ""Начни Сначала""",3jBVKhBcUi1HwOyl1MgEXa
+186,Чиж & Co - Русская,Chizh & Co - Русская (Хочу Чаю),57TYAotouBlTK8ubVUN2iQ
+187,Би-2 - Её глаза,"Bi-2, Prague Metropolitan Symphonic Orchestra - Её глаза",2OqhE3Gkwcv7LEmNQAQWPg
+188,Сплин - Гандбол,Splean - Гандбол,1IL3SMpcUnr8jJvOur83BU
+189,Ария - Небо тебя найдёт,Aria - Небо Тебя Найдёт,53XJJMn0oS2fRKGuGlefi1
+190,Brainstorm - Ветер,Brainstorm - Ветер,2sDqXWqlwWjSW5kGXvkACI
+191,Секрет - Сидя На Крыше,Sekret - Сидя на крыше,5QWubFwT2EOlnsn7BvGO07
+192,Пилот - Сумасшедшим жить легко,Pilot - Сумасшедшим жить легко,4Sqx2S4uwkwxYRYf2xuKQn
+193,ЧайФ - Не Со Мной,Chaif - Не со мной,04qgDqiS79yHxpCrBOVDFr
+194,Король и Шут - Защитники,Korol i Shut - Защитники,6ESWZmaTB7tRfL4BsksyjD
+195,Константин Никольский - Музыкант,Konstantin Nikolsky - Музыкант,2sti3GwO6nFkoJVD17DnjA
+196,Танцы Минус - Цветут Цветы,Tantsy Minus - Цветы (Цветут цветы),7v69QSXndY8Kef3F9Dc9tW
+197,Сплин - Сидели-Курили,Splean - Мы сидели и курили,57hu08Hl3hcjJ6GNONuPN0
+198,Рок-группа - Попса!,"Raznye Lyudi - Попса (Проект «Рок-группа», 2003)",4dSgyT6AmMcj1fL6Qjm2OW
+199,Ляпис Трубецкой - Ау,Lyapis Trubetskoy - Ау,6yrGTC7o10ZnE75nn5VtMr
+200,Найк Борзов - Лошадка,Nike Borzov - Лошадка,6ifq6ub7iAC7fgzBrOJErp
+201,Пикник - Из Мышеловки,Piknik - Из мышеловки,37czwFbAl11xwH9HYrzlpt
+202,Гарик Сукачев и Неприкасаемые - Напои Меня Водой,"Garik Sukachov, Неприкасаемые - Напои меня водой",7yWYowwT9Vms00kMmaJy6P
+203,Мумий тролль - Невеста,Mumiy Troll - Невеста?,4HDWOaxG9L53FtJYuQRrz0
+204,Константин Никольский - Мой Друг Художник и Поэт,Konstantin Nikolsky - Мой друг художник и поэт,6jZry2GwcpLzlOet7KjcFA
+205,Танцы Минус - Половинка,Tantsy Minus - Половинка,1qqcUm0etNV9dSFk9QZRiS
+206,Чичерина - Жара,,Removed by artist
+207,Машина Времени - Костёр,Mashina Vremeni - Костёр,0Mjhm250SR1toko8vfMVAA
+208,Сурганова и оркестр - Больно,Surganova & Orkestr - Больно,3QA9zWJch5z1zPkKXRhL34
+209,Lumen - Нули и единицы,Lumen - Нули и единицы,1sybuWeNaMUojr74EP898D
+210,Мара - Холодным Мужчинам,(S) Мара - Холодным мужчинам - Live,0HNZgIBRxv1YsksFi5LgTM
+211,ЧайФ - Время Не Ждёт,Chaif - Время не ждет,6DDk681tjrqgB7O2ZuGXmU
+212,Чичерина - Тулула,,Removed by artist
+213,Король и Шут - Маска,Korol i Shut - Маска,54HPlr3pu00tAl6oiIslj6
+214,DDT - Не Стреляй!,DDT - Не стреляй!,5cb3dTWdlkmYNrO5P1rfFJ
+215,Земфира - П.М.М.Л.,Zemfira - П. М. М. Л.,7narruKss8VBlcnZymes9B
+216,Несчастный Случай - Генералы Песчаных Карьеров,Neschastny Sluchai - Генералы песчаных карьеров,6KNuM1JDQMGAWogPs7otxx
+217,Пикник - Я Почти Итальянец,Piknik - Я почти итальянец,4JBer6kPZ0ZbE1mwng0ach
+218,Мёртвые Дельфины - На моей луне,Мёртвые Дельфины - На моей луне,2riYZmVG4cLEcDF5Bc74Cj
+219,АлисА - Вот так,Alisa - Вот так,49aRhCgOOoYwiSamO8HFjX
+220,Настя - Снежные Волки,Настя - Снежные волки,1yLZXW9bDSZ87fZAyHZhMs
+221,Кипелов - Не сейчас,Kipelov - Не сейчас,3wwYfuuNsQhapeVpwQaFes
+222,КняZz - Горгона,KnyaZz - Горгона,7Ls56bHSLtqMjMFdrUlESr
+223,ЧайФ - Не Спеши,Chaif - Не спеши,6hCWUH9GMMu8lubXQrLsz4
+224,Сплин - Линия жизни,Splean - Линия жизни,2dpGc40PtSLEeNAGrTnJGI
+225,Браво - Дорога В Облака,Bravo - Дорога в облака,36GEXVegVJeGrbqwNIgFDA
+226,Агата Кристи - В интересах революции,Agatha Christie - В интересах революции,3H0yHeBIVVud57gg07JObU
+227,DDT - Метель,DDT - Метель,36YFj5KAKdR6oSxUtoC4sv
+228,Король и Шут - Я устал,Korol i Shut - Я устал,6qYFKnQole6xbJwNgGS9Uy
+229,СерьГа - Страна Чудес,Seryoga - Страна Чудес,01tirLnUWIOOGh5FwPf1jU
+230,Чиж & Co - Вот Пуля Просвистела,Chizh & Co - Вот пуля просвистела...,2iPlKPqhXB1c3srgAqbC0J
+231,Пикник - Декаданс,Piknik - Декаданс,2vvwIyqLU1HsTZVjZYi0LX
+232,Чиж & Co - На Поле Танки Грохотали,Chizh & Co - На поле танки грохотали...,2YfGQ4kjU2KB5s4cghaDJ1
+233,Агата Кристи - Сердцебиение,Agatha Christie - Сердцебиение,5QaXIkUFxsBuax87S3Gaaf
+234,Би-2 - Моя любовь,Bi-2 - Моя любовь,1qbGZ7AjgHHtCuqOUDEMda
+235,Zdob Si Zdub/Кино - Видели Ночь,Zdob si Zdub - Videli noci,4JsDJfiADbf9gHAgRckxbR
+236,Ночные снайперы - Морячок,Nochnye Snaipery - морячок,14YVLq7caPtNwmLfUU7yYs
+237,Чиж & Co - Эрогенная зона,Chizh & Co - Эрогенная зона,5D8ZCr9E8cmXlaVIj6MyZF
+238,Аквариум - Поезд В Огне,Aquarium - Поезд в огне,5Ny85sTFEREUGF40752KgN
+239,ЧайФ - Не Доводи До Предела,Chaif - Не доводи до предела,6XaTUKTWHYcN7EgMFPB7Z2
+240,НАИВ - Суперзвезда,НАИВ - Суперзвезда,2kINfGsNFDhhCsHe7Nwr5B
+241,Игорь Растеряев - Комбайнёры,Игорь Растеряев - Комбайнеры,2Yi9OwsQykXufi69mXGbWH
+242,Кипелов - На грани,Kipelov - На грани,0hUZQnDTG2908BVfe00KG3
+243,Сплин - Летела жизнь,Splean - Летела жизнь,6gffXll6PDkei4qEWnwWLe
+244,Flёur - Шелкопряд,Flëur - Шелкопряд,7c2OeaqLJf9bkpprlOwBzQ
+245,Океан Ельзи - Стреляй,Okean Elzy - Стріляй,2zd09UTekGJEHtc1mt7qkf
+246,Ночные снайперы - Демоны,Diana Arbenina - демоны,4y2kSIJjbQzVKQQQxBxdF1
+247,Монгол Шуудан - Москва,Mongol Shuudan - Москва,5MSYXPd00TfmUz0VagVMnZ
+248,АлисА - Пересмотри,Alisa - Пересмотри,7B9QFW3vP0YIsuNA1CMn4U
+249,Найк Борзов - Верхом На Звезде,Nike Borzov - Верхом на звезде,0yNNv7fBgg7Hw6kbSc5Mcj
+250,Король и Шут - Панки грязи не боятся,"Горшок, KnyaZz, Alisa - Панки (Пого)",7yL4juE6tGoaZYrsgc6pqW
+251,Сплин - Добрых Дел Мастер,Splean - Добрых дел мастер,36eYOTqQi4bV6xBnuFXsoU
+252,Браво - Ветер Знает,Bravo - Ветер знает...,5DEG66xpDWxvQTFsukZk2h
+253,Океан Ельзи - Я так хочу,Okean Elzy - Я так хочу...,26m8YCzG7pNULecmoI5Ntt
+254,Brainstorm - Выходные,Brainstorm - Выходные,42WnpRxNfSHJZTCtiWS4l9
+255,DDT - Ночь Людмила,DDT - Ночь Людмила,3GocZfIBX8WnCiRsSW4VSC
+256,Секрет - Привет,Sekret - Привет,3ZXr8lpAm9fBESOGPosrkj
+257,Смысловые Галлюцинации - Розовые Очки,Smyslovye Gallyutsinatsii - Розовые очки,02MUkh2iSn2JseXOl77lCw
+258,Аквариум - Стаканы,Aquarium - Стаканы,6sO41okOiieM7Lp1taHaKZ
+259,Ночные снайперы - Да. Так начинается жизнь,Diana Arbenina - да. так начинается жизнь,2U5s4IXVxsHPTLdQ5vzgdZ
+260,Агата Кристи - Триллер,Agatha Christie - Триллер,5WTNnYHaeXIv2hSb40yat9
+261,Пикник - Мракобесие и Джаз,Piknik - Мракобесие и джаз,0B9pCieme5TTGVI9CXD0CY
+262,"Машина Времени - За Тех, Кто в Море","Mashina Vremeni - За тех, кто в море",2WIeaLzBv73GW6t1rB9qsJ
+263,Земфира - Минус сто сорок,Zemfira - -140,7kysbUfsHJ8YSZKPspSu0o
+264,НАИВ - 20 лет одиночества,НАИВ - 20 Лет Одиночества,62sxSqJ1Udeu6mUzueHaMv
+265,Мумий тролль - Дельфины,Mumiy Troll - Дельфины,34Uqen0VybVuxIaRPH1oHx
+266,"Пелагея - Ой, То Не Вечер","Pelageya - Ой, да не вечер",0EDXlYMKYOIYbkyn5K4C6o
+267,Сплин - Пил–Курил,Splean - Пил-курил,6wAG8j6UJdXsPlZxd1j6MI
+268,Воплі Відоплясова - Весна,Vopli Vidopliassova - Весна,5qB3zuAuN8NXNeTaIX2b0K
+269,НАИВ - Воспоминания о былой любви (кавер),НАИВ - Воспоминания о былой любви - Bonus,5E1l0vPjGD0IP7FHCvs8Nx
+270,Земфира - Оно плачет (Поцелуи),Zemfira - Поцелуи,4bgeF3ynnpuBmZ785CE5r5
+271,Машина Времени - Синяя Птица,Mashina Vremeni - Синяя птица,3rGaIIWHrBMPI9fLQpx0FP
+272,Смысловые Галлюцинации - Всё в Порядке,Smyslovye Gallyutsinatsii - Всё в порядке,3HNV3YvWq5HFw6unRdcqqk
+273,Земфира - Австралия,Zemfira - Австралия,54daSa3g1eYbhAcyzLSMMp
+274,Мумий Тролль - Малыш,(S) Viktor Tsoi - Малыш,1sOqp21ij6ArnJBf6G91kJ
+275,Пелагея - Казак,Pelageya - Казак,5Hhaf1kElrcqZhPyNCPCaF
+276,Гарик Сукачев и Неприкасаемые - Ольга,"Garik Sukachov, Неприкасаемые - Ольга",28o5PZvGb9SX8P2vEZRgVN
+277,Ария и приглашенные гости - Воля и разум 20 лет спустя,Aria - Воля и разум - 20 лет спустя,1RtVsU70luvo13WUKUaFqu
+278,Пикник - Недобитый Романтик,Piknik - Недобитый романтик,6ptptDdfxL8s3kgF2WOS1J
+279,"Бригадный Подряд, Radio Чача,Наив и Михаил Горшенев - Уроки Панк-рока",Brigadniy Podryad - Уроки панк-рока,4FasdTHe9pQbeJOmg39tEi
+280,Маша и Медведи - Рейкьявик,Masha i Medvedi - Рейкьявик,5N9ZKF2ZAQoxuHOn0iyA2A
+281,СерьГа - Кусочек неба,Сергей Галанин и СерьГа - Кусочек неба,3WfJntvvWMnuslnJ4QykNI
+282,Пилот - Двор,Pilot - Двор,5Q07gpodr00nLOQLo82Q44
+283,"Чиж & Co - Рождён, Чтобы Бежать","Chizh & Co - Рожден, Чтобы Бежать",7G40ehQZsDKooztieiLImt
+284,Дельфин - Любовь,Dolphin - Любовь,3NEIAYqjHJESrwyUZNz6Kr
+285,Мельница - Чужой,Melnitsa - Чужой,0D4MClfA2Ayv15Kd1vXx0n
+286,Ундервуд - Следи за ее левой рукой,Undervud - Следи за её левой рукой,2pgjB4uTvy0R2nUZVx6SPj
+287,ЧайФ - Рок-н-Ролл Этой Ночи,Chaif - Рок-н-ролл этой ночи,6YSMDwywPmkIHPyHr5VaRA
+288,Мумий тролль - Это По Любви,Mumiy Troll - Это по любви,7nCKb6hxmlaHwTlPXItMdY
+289,DDT - Новая жизнь,Yuri Shevchuk - Новая жизнь,1VRHiE0K54OKWKcoHzDnsh
+290,Сплин - Пой мне еще,Splean - Пой мне ещё,4v3n02NLIaFxJxBsCo49Ss
+291,Земфира - Ракеты,Zemfira - Ракеты,2x9fjnNcSpZyGdOEYHOg88
+292,Секрет - Любовь На Пятом Этаже,Sekret - Моя любовь на пятом этаже,4mXt7aJPDzVdWSntvE4JMD
+293,Вячеслав Бутусов - Гибралтар-Лабрадор,Vyacheslav Butusov - Гибралтар-лабрадор,5z4uC52xyzPFapjiIWUyFG
+294,Ленинград - Музыка для Мужика,Leningrad - МДМ,1uyUArtLB197J1xhNPSjGq
+295,Чиж & Co - Еду-Еду,"Chizh & Co - Еду, Еду...",7DZJMOhZcIdBhlVGkRiWNH
+296,Кукрыниксы - Жизнь бывает разная,Kukryniksy - Жизнь бывает разная!,04LezdIuO743NTNA3hRfUa
+297,Ю-Питер - Песня Идущего Домой,U-Piter - Песня идущего домой,1H5K7Xdd4zcqFDuXlDuzd1
+298,Ленинград - Терминатор,Leningrad - Терминатор,5X2WOd1FCw2XJcoRrEDxqw
+299,Земфира - Деньги,Zemfira - Деньги,51yGmH3SOEu7iHGPmuop5j
+300,Високосный год - Метро,Високосный год - Метро,02pgVK4HpaauYMSods1LJu
+301,Ария - Чужой,Aria - Чужой,249cXxml3AfaUU2GkzkPWD
+302,Смысловые Галлюцинации - Первый День Осени,Smyslovye Gallyutsinatsii - Первый день осени,2XmgHCB9poQYLzyxCDhIA6
+303,ЧайФ - Не Проспать Бы,Chaif - Кончается век (Не проспать бы),5UOEbQ9Egj3XJq53PR0uBU
+304,Калинов Мост - Родная,Kalinov Most - Родная,11opZRazHF9MTeahIv6iDO
+305,Тараканы! - Русский Рок,Tarakany! - Русский рок,2qfSDD9oLu0cXvYnIvC7HG
+306,Пикник - У Шамана три руки,Piknik - У шамана три руки,3ACWpPOv7gkGwcvfQAIPHZ
+307,Пилот - Нет вестей с небес,Pilot - Нет вестей с небес,5rnMKRhEeitxqGyLBT9kB9
+308,Наутилус Помпилиус - Прогулки По Воде,Nautilus Pompilius - Прогулки по воде,5hdVyCrMX2LvqsQSbEaYDi
+309,Крематорий - Мусорный Ветер,Krematorij - Мусорный ветер,3HNmB65sNAdMKiTSw4PF2q
+310,Пикник - От Кореи До Карелии,Piknik - От Кореи до Карелии,0zEDQjkrPMszZDiiaVhg5i
+311,Браво - Вася,Bravo - Вася,6IeFQGse7qgbdweKSxppKZ
+312,Кукрыниксы - Не Беда,Kukryniksy - Не беда (версия 2002),1ne6ylaFyhagHf2Cd8DN7i
+313,Високосный год - Тихий Огонёк,Високосный год - Тихий огонёк,3fHuvXfy5xyX7xECg0Fg8g
+314,Ноль - Песня о Настоящем Индейце,Nol - Песня о настоящем индейце,1TSLhIg7KdRJcYxeSXvMsO
+315,Сплин - Вниз головой,Splean - Вниз головой,2pMg0IMmcqodEva0QIBUtA
+316,Гарик Сукачев и Неприкасаемые - За Окошком Месяц Май,"Garik Sukachov, Неприкасаемые - За окошком месяц май",59OywjsghecJN4KBomZK8Z
+317,Ногу Свело! - Лилипутская Любовь,Nogu Svelo! - Лилипутская любовь,4IjNneG1Evant6zC47SwaI
+318,Несчастный Случай - Что Ты Имела,Neschastny Sluchai - Что ты имела в виду,7zRo8sx8GNz0m0dstsXQHe
+319,Чичерина - Блюдца,,Removed by artist
+320,DDT - Где мы летим,DDT - Где мы летим,6ZKmDu5KkwmHsvj1v0fWCu
+321,Тотал - По Глазам,Total - Бьёт по глазам,5PmB7OAew5tisTTrtC3ezI
+322,Секрет - Алиса,Sekret - Алиса,2i1ssNUlV1CPokzNROkRT7
+323,Игорь Растеряев - Русская дорога,Игорь Растеряев - Русская дорога,51FhXQKcbOWttXDWleaHy4
+324,Мара - Самолёты,(S) Мара - Самолеты - Live,54MsokbUmMYLGbXLuTPrmh
+325,Сплин - Страшная тайна,Splean - Страшная тайна,6tEPhVSpnhWB9GebVl36be
+326,Ундервуд - Это судьба,Undervud - Это судьба,2JkYvrLxcN5fkCOWfQRrqf
+327,ЧайФ - Шаляй-Валяй,Chaif - Шаляй-Валяй,0qKhpQ9ilxmbZLp2DqzcoJ
+328,Чиж & Co - Такие Дела,Chizh & Co - Такие Дела,4YoquVzgsLvOl5AaZiWgcD
+329,Аквариум - Брод,Aquarium - Брод,40niNHHrfreaoW9yxtGrFD
+330,Ногу Свело! - В Темноте,Nogu Svelo! - В темноте,1CdKurtH0AmW2F1Wb4tJDQ
+331,Би-2 - Научи меня быть счастливым,Bi-2 - Научи меня быть счастливым,6aKzi3zSmZ6Lo7WNf4cFF0
+332,Агата Кристи - Кто украл мою звезду?,Agatha Christie - Кто украл мою звезду,7h8p4Bm3QwIJjyWXONJwCy
+333,7Б - Некрещёная Луна,7B - Некрещёная луна,5F11h92LidIuGVIBubRZtW
+334,Крематорий - Амстердам,Krematorij - Амстердам,5DPtiHmJow2hXWWObfvx6t
+335,АлисА - Изгой,Alisa - Изгой,75LRgtrnwRewYwTjTFygGB
+336,Пелагея - Когда Мы Были На Войне,Pelageya - Когда мы были на войне,6iD2SQkHVS98GFNBFle5Cx
+337,Океан Ельзи - Rendez-vous,Okean Elzy - Rendez-vous,4eTYMTsr0q0RRUIpdqthZj
+338,DDT - Новое сердце (Метель августа),DDT - Новое сердце,2n8JGnRZkaPYPZIM4CRH4O
+339,Сплин - Моя любовь,Splean - Моя любовь,6DP80TOjANZt1yHINgef3e
+340,Пелагея - Нюркина Песня,(S) Yanka - Нюркина песня,0YypVKujDt5pntyGa2PWIz
+341,Уматурман - Ночной Дозор,Uma2rman - Nochnoi Dozor (Ночной Дозор),3WagWWHEi6yGi00dGXLWkk
+342,Александр Васильев и Борис Гребенщиков - Песенка Звездочёта,(S) Вокальный ансамбль «Апрель» - Песенка Звездочёта,61Gec37VgJNCdNNueJS3E4
+343,Пилот - 156-й,Pilot - 156-ой,6sk8911MrZNHigXjyke11Q
+344,Сергей Галанин и Михей - Мы-Дети Большого Города,Seryoga - Мы дети большого города,058cgFaP0VxKO6dbyyEOLE
+345,Чёрный Кофе - Владимирская Русь,Chorny Kofe - Владимирская Русь,4BFHxcM7UVdxSMtGmPlgFS
+346,Чичерина - На запах,,Removed by artist
+347,Браво - Московский Бит,Bravo - Московский бит,3PNQKqNCeoQJr3rxuqUpXU
+348,DDT - Пропавший без вести,DDT - Пропавший без вести,5Ak6YlOmpzZgWqZyUQKd5S
+349,Крупский Сотоварищи - Я Остаюсь,Анатолий Крупнов - Я остаюсь - акустическая версия,5kEyR4fnXShKxJ8r0gDTgR
+350,Сплин - Всего хорошего,Splean - Всего хорошего,3PA4LNNiaukTzYXM576fGc
+351,Brainstorm - Ты Не Один,Brainstorm - Ты не один,5aX8UwzxHFa6OIqUlOQq4e
+352,АлисА - Апрель,Alisa - Апрель,4X7BwAcL47yG8BFl8E78fi
+353,Flёur - Теплые коты,Flëur - Тёплые коты,0pyVbVKNDHmzeWQ4SHXvrD
+354,DDT - Агидель,DDT - Агидель (Белая река),2V3iIZ33aAaSbyWp0TfoFI
+355,Ю-Питер - Скалолазы,U-Piter - Скалолазы,5tvQDg9Tu1K8LPcl2XhcYe
+356,Radio ЧаЧа - Влюблённый металлист,Radio Чача - Влюблённый Металлист,6XtOndMaA9E8zz8RFMNEDR
+357,"СерьГа - Валера, Ты Где?",Сергей Галанин и СерьГа - Валера - ты где?,66uqGGBjCobZlit9lBKFDy
+358,Эпидемия - Пройди свой путь,Epidemia - Пройди свой путь,0fKZmsdrbMe5VHR82KIs6n
+359,Пилот - Счастливый билет,Pilot - Счастливый билет,4u5sjOpEzHPXBpNfdHy9Jb
+360,ЧайФ - Давай Вернёмся,Chaif - Давай вернёмся (Про бухло),4a3SUUYIXbSNK8svAnCAKG
+361,Кукрыниксы - По Раскрашенной Душе,Kukryniksy - По раскрашенной душе,2K1eqkioF3nzG0Spch3Lni
+362,Сергей Шнуров - Никого Не Жалко,"Sergey Shnurov - Никого не жалко - Из к/ф ""Бумер""",4m4gs06foW49yOX4IMlejN
+363,Дельфин - Серебро,Dolphin - Серебро,3XTHWfZfepkM3waR16dnCa
+364,Браво - Если Бы На Марсе,Bravo - Если бы на Марсе,1JpA5nqG9YOuGFZIhBzuAl
+365,Секрет - Домой,Sekret - Домой,3Vy2DhTFnTihEmBj9rSADp
+366,Океан Ельзи - Бiльше для нас,Okean Elzy - Більше для нас,018YpDWBo5HaPmPPIOS6jE
+367,АлисА - На пороге неба,Alisa - На пороге неба,3IsL27B7DuzkmH8ghifhRj
+368,Мумий тролль - Контрабанды,Mumiy Troll - Контрабанды,5LCLNj2BScIdKWjhLxUryJ
+369,Ленинград - И так далее,Leningrad - ИТД,6L3hnIg3PZ9onJ3ElEz8tt
+370,Смысловые Галлюцинации - Охотники,Smyslovye Gallyutsinatsii - Охотники,6tpqVErZPwTWaBUxhgS0YR
+371,Секрет - Ленинградское Время,Sekret - Ленинградское время,2hp1dvqlL8ZGUxmRtSaiYy
+372,НАИВ - Что Нам Делать,НАИВ - Что нам делать?,556zV64ShWgiycII2WZell
+373,Найк Борзов - Три Слова,Nike Borzov - Три слова,5aTqDguorITPC9HMWnjiev
+374,DDT - Любовь,DDT - Любовь,3nOegxdLS8RNkUQD27TKWb
+375,Пилот - Сегодняшним днём,Pilot - Сегодняшним днем,2RHZXoRU5JgrV0je4P6DPh
+376,Гражданская Оборона - Чужое,Grazhdanskaya Oborona - Чужое,5K5jgDoTkRRYvlpclIsorh
+377,Знаки - Полли,Znaki - Полли,12PneK4MDhDbZxaW9v7mFT
+378,АлисА - Работа,Alisa - Работа,2l8VDdprCwWqambphekvpV
+379,Чиж & Co - Солдат На Привале,Chizh & Co - Солдат На Привале,1uJ2LuGynZuLh7APnQIiWM
+380,Воскресение - Кто Виноват,Voskresenie - Кто виноват,49NA03WsArGFvQuVwGDUYn
+381,Гарик Сукачев и Неприкасаемые - Знаю Я Есть Края,"Garik Sukachov, Неприкасаемые - Знаю я, есть края...",1LqyLPL2Vr2WYdcuBax84B
+382,Ногу Свело! - Из Алма-Аты,Nogu Svelo! - Из Алма-Аты,5kNMt4LJnPRFQP2iKlZ0P6
+383,ЧайФ - Не Дай Мне Повод,Chaif - Не дай мне повод,3WrDtjLtQvyux3GxhNLUJl
+384,Би-2 - Девушки,Bi-2 - Девушки,43QTcdgtITFWa1217GyzDd
+385,Сети - Смайл,Сети - Smile,0HQqeM61RPKr7yF3ZCqJkx
+386,Гарик Сукачев и Неприкасаемые - Я Милого Узнаю По Походке,"Garik Sukachov, Неприкасаемые - Я милого узнаю по походке",4pOsIHTnGkmsAEmvFCbNjb
+387,Евгений Гришковец и “Бигуди” и Ренарс Кауперс - На заре,"Brainstorm, Yevgeni Grishkovetz, Бигуди - На заре",3QWqhA9nuxT01YshShH047
+388,Пилот - Ждите солнца,Pilot - Ждите солнца,1MfZIrM2yGuAQ11bJkF9co
+389,Конец Фильма - Весна,Конец фильма - Весна,02ofbECkG3ucVtwuAdduLB
+390,АлисА - Саботаж,Alisa - Саботаж,2vraSqvBLZx2zz9C3V6sYk
+391,СерьГа - Дорога в Ночь,Seryoga - Дорога в ночь (Памяти Друга),4z2jaP4uMRC2uxTtW5JhYF
+392,Танцы Минус - Из Ленинграда,Tantsy Minus - Из Ленинграда,7mfzotVKSetQWp6QPtzChM
+393,Браво - Любовь не горит,Bravo - Любовь не горит,67DQOq8bX8pEp2u4iqMnuW
+394,ЧайФ - Точка,Chaif - Точка,2aGj2rZZf56GbFPOXLckqO
+395,Максим Леонидов - Песня О Бедном Студенте,(S) Игорь Иванов - Из вагантов,7195oVy1ksWrVEjsnudP57
+396,"Сергей Галанин, Вечаслав Бутусов, Юрий Каспарян - Я вижу солнце","SerGa, Vyacheslav Butusov - Я вижу солнце (feat. Вячеслав Бутусов, Юрий Каспарян)",4w04mJVwqIVnxQy0uvCMsy
+397,АлисА - 2012,Alisa - 20.12,0sce3jN8LwxDlkJUsDdu3Z
+398,Ляпис Трубецкой - Манифест,Lyapis Trubetskoy - Манифест,5Z4FQs0gx6DSsjghUVTUhn
+399,Бригада С - Дорожная,"Garik Sukachov, Бригада С - Дорожная",0tPoDHdKf6FCdXp6AeycaR
+400,Эпидемия - Вернись,Epidemia - Вернись,5tfpH5RwQxWcVA0XclVnEh
+401,ЧайФ - Герои Рок-н-Ролла (Молодая Шпана),(S) Aquarium - Герои рок-н-ролла (Молодая шпана),3xSWvLToqRTLD10ifqZpej
+402,АлисА - Горько,Alisa - Горько,1yI7sYbOX5XSKgCe7c6ysO
+403,Земфира - Лондон,Zemfira - Лондон,14Wey2jICEEUB9a7zViXEP
+404,Пилот - Неродина,Pilot - Неродина,0GoLQVKgTvJHZYXv3HLv5F
+405,Танцы Минус - Оно,Tantsy Minus - ОНО,5P0od0ViFPnooSBotQS2wl
+406,Вася Обломов - Магадан,Vasya Oblomov - Магадан - Original version,4ZvGUz6x1tOs03AVvQPm5X
+407,Константин Никольский - В Моей Душе Осадок Зла,"Алексей Романов и Группа ""Воскресенье"" - В моей душе осадок зла",33RnjQcAxcr3mwmPyeu23H
+408,Ляпис Трубецкой - Голуби,Lyapis Trubetskoy - Голуби,5I6O0HX4ep727e3kzMQB2d
+409,ЧайФ - Завяжи мне глаза,Chaif - Завяжи мне глаза,6SNvUl3dk7p1Z9xSBshkue
+410,"DDT - Осень, мёртвые дожди","Yuri Shevchuk - Осень, мертвые дожди",1LIEv0JtcUNl4usIlBSfLu
+411,Машина Времени - Брошенный Богом Мир,Mashina Vremeni - Брошенный Богом Мир,56EDqlG9oXWMEwF7CNlBew
+412,Максим Леонидов - Письмо,Maksim Leonidov - Письмо,0UIXTSTS68TJ29E1aULhwf
+413,Браво - Стильный Оранжевый Галстук,Bravo - Стильный оранжевый галстук,1DHD3Zfpc8yWtMGNMvL8xa
+414,Ленинград - Дачники,Leningrad - Дачники,1xiXe2DA541ZfSIeqcPeWG
+415,Ва-Банкъ - Маршруты Московские,Va-Bank - Маршруты московские,3PQr2il5fnRdrXfOb5RKXl
+416,Зоопарк - Сладкая N,Zoopark - Сладкая N,4CvClLrXUM3YRx1fxbfOO1
+417,АлисА - Падал снег,Alisa - Падал снег,3tRJdbOVRu3kFGc5qg1DLF
+418,Браво - Жёлтые Ботинки,Bravo - Жёлтые ботинки,0YSfSlcMrFyGwPrzaoeBzM
+419,После 11 - Ладони,После 11 - Ладони,4UBnjDM6d74KM5KChwnBxf
+420,"Чиж & Co - То Измена, То Засада","Chizh & Co - То Измена, То Засада",4vN7GxHG7PAbiKwiKVydJk
+421,Ю-Питер - 10 шагов,"(S) Вячеслав Бутусов, Deadушки - Десять шагов",1iSWWQjN1UCSTxYuoQsGq2
+422,Ленинград - Меня зовут Шнур,Leningrad - Меня зовут Шнур,77XRghGdQCAnWtur4mr9TM
+423,Браво - 36 и 6,"Bravo - 36, 6",4bn8PNmbyjaSBipfyZJDoD
+424,Смысловые Галлюцинации - Полюса,Smyslovye Gallyutsinatsii - Полюса,0mDqJWE4cQ2yc4DYcBeMUs
+425,Танцы Минус - Десять капель,Tantsy Minus - 10 капель,4VySqCAyJbzNo1HVU38mVO
+426,"DDT - Напиши мне, напиши","DDT - Напиши мне, напиши",76nr0NhBV86HkfhJHayWzT
+427,Земфира - Блюз,Zemfira - Блюз,5yuRf2BubvHD5zffI30pqg
+428,"Ю-Питер - Скажи мне, птица",U-Piter - Скажи мне птица,4e8rFc6b2mHjPLFHGofEGq
+429,Секрет - Ничего Не Исчезает,"(S) Алексей Фалько, Владислав Ташбулатов, Дмитрий Федоров, Владимир Кисаров, Ансамбль мюзикла ""Ничего не бойся. я с тобой"" - Ничего не исчезает",5YxJzlhiLkwksvcvgwlqGH
+430,Валерий Сюткин - Радио Ночных Дорог,Valeriy Syutkin - Радио ночных дорог,2mm7F4hfy4WIgKNxHP4twO
+431,Смысловые Галлюцинации - Апрель,Smyslovye Gallyutsinatsii - Апрель,2RTQWQE4PuntydfBfXmaJS
+432,Башаков & Конец Фильма - Элис,"Конец фильма, Михаил Башаков - Элис",38Fssv7GraJEJ5iI82LQtc
+433,Крупский Сотоварищи - Дорожная,Анатолий Крупнов - Дорожная,3x7aBXW1k6Z1kVHXK3OTjv
+434,Ангел НеБес - Дайте Мне Один Патрон,Angel NeBes - Дайте мне один патрон,1QKtHznN458yStCBiEItLr
+435,Бригадный Подряд - Скамейка,Brigadniy Podryad - Скамейка,3M1IYZHthJRcMkJtU4LwNP
+436,Ундервуд - Молодые львы,Undervud - Молодые львы,7pPGaiGiJO6hASIqGwBCLG
+437,DDT - Родившимся этой ночью,DDT - Родившимся этой ночью,7h4vjFgBgssEXtDFzgffqj
+438,Моральный кодекс - Где ты?,Moralny Kodex - Где ты? (Gde Ty?),36dPyKhRK8biPEv4vFc0u9
+439,Несчастный Случай - Радио,Neschastny Sluchai - Радио,2Td1mY0cIsfr7ssvaepuh4
+440,СерьГа - Тёплый Воздух От Крыш,Сергей Галанин - Тёплый воздух от крыш,0VMNmjOpxk3hpERLNHxlHy
+441,Аквариум - Сестра,Aquarium - Сестра,3XnDwzlNFobRkKP1AcZdqB
+442,Моральный кодекс - Первый снег,Moralny Kodex - Первый снег (Pervyj Sneg),6M0ya65R2XYR4gMXil23mc
+443,DDT - Париж,"Yuri Shevchuk, Константин Казански - Париж",2j6jXwq08mYZmifvDdzRt4
+444,Мумий тролль - Четвертый троллейбус,Mumiy Troll - Четвертый Троллейбус,3q5LoXCE8pOwepyGqntqHb
+445,MONOЛИЗА и Владимир Шахрин - Линии,"MONOЛИЗА, Владимир Шахрин - Линии",5E9nt7tGWi0FEAFqhZ5lfk
+446,Секрет - Блюз Бродячих Собак,Sekret - Блюз бродячих собак,0vw0sCoDJjDpVMoDtcY9SA
+447,Константин Никольский - Прошедший День,Konstantin Nikolsky - Прошедший день,4ww5iuJAAuEIhwo4RDuZQT
+448,Radio Чача - Вон из дома,Radio Чача - Вон Из Дома,6HfibM0om6OKneujUaen4u
+449,ЧайФ - Четверо Парней,Chaif - Четверо парней,7yMRHBKiYtfH1oVq2KFwyj
+450,Вячеслав Бутусов и Deadушки - Настасья,Vyacheslav Butusov - Настасья,5i9zlOVYlfoJHepDNXcUIb
+451,АлисА - Бродячий цирк,Alisa - Бродячий цирк,6LuKuPeUDWDvWCaeREzyWp
+452,Секрет - Я Люблю Буги-Вуги,Sekret - Я люблю буги-вуги,4wqHLQwQncv6FZErxfl8hG
+453,ЧайФ - За годом год,Chaif - За годом год,2rE7id4pl4I2ss4qMMZRib
+454,Алексей Мурашов и Максим Леонидов - Полмили До Дна,"Алексей Мурашов, Maksim Leonidov - Полмили до дна",22n7ew4Ht2Rlh4bqw7WSZ6
+455,Смысловые Галлюцинации - Погружаюсь,Smyslovye Gallyutsinatsii - Погружаюсь,2ZTkVnIuiJVLMl7SNZMMmn
+456,Земфира - Webgirl,Zemfira - Webgirl,4lEPejhLcyamv4LvjXNKNk
+457,Пилот - Небеса,Pilot - Небеса,5JiqUDaEGwHVPcSiPn10sK
+458,Старый Приятель - Музыка Утра,Старый приятель - Музыка утра,0Id9gyZQHiDEkL9ocEwYmT
+459,Ленинград - Дороги,Leningrad - Дороги,0jLayT7LwlANPFIpu0aDYk
+460,"Браво, Гарик Сукачев, Маша Макарова и Гера Моралес - Верю я","Bravo, Garik Sukachov, Маша Макарова, Гера Моралес - Верю я",2EZyODQ2M0u5gwXjeQjcit
+461,Секрет - Не Говори Мне Прощай,Sekret - Не говори мне прощай,7mXltGJXrPD2c3ZPnjk8ot
+462,Машина Времени - Скачки,Mashina Vremeni - Скачки,1wXfJ8lhP6TFqmVzKNf3Jd
+463,Крематорий - Чемодан президента,Krematorij - Чемодан президента,3InYnmjZuNURmzAu9vZn7w
+464,Машина Времени - Улетай,Mashina Vremeni - Улетай,61HsQ1MXT2yF0Dwr06Ol21
+465,Гарик Сукачев и Неприкасаемые - Кони Привередливые,Garik Sukachov - Кони привередливые,32194Mg1Uo6WVteQuLD0XW
+466,Старый Приятель - Новый День Календаря,Старый приятель - Новый день календаря,15LrGH0usWavfqEfp1EbEm
+467,Джанго - Папаган,Jango - Папаган,6N7fIgrNGcp8djTvcef1qR
+468,Тайм Аут - Ёхан Палыч,Тайм-Аут - Ёхан Палыч,5d8IiMDShQRUeJbjKuBHFe
+469,Зоопарк - Мажорный Рок-н-Ролл,Zoopark - Д.К.Данс (мажорный рок-н-ролл),5cDmYRbWqCB8ryC0ydj0e9
+470,Dr. Александров - Stop Narcotics,Доктор Александров - Stop Narcotics,7sqLYhfi8IVPOnJIFgercP
+471,"Гарик Сукачев и Неприкасаемые - Песня Вольного Стрелка (О, Белла, Чао!)","Garik Sukachov, Неприкасаемые - Песня вольного стрелка - Белла чао",7xupAILUQD4rxc3WOcKT8v
+472,СерьГа - Спокойной Ночи,Сергей Галанин - Спокойной ночи,6GQyTPBqNDMLZrFNJvFDkx
+473,Калинов Мост - Ангелы рая,Kalinov Most - Ангелы рая,1UrobPVCh7jSS48eIqnIdH
+474,Мара - Че На Чем,(S) Мара - Че на чем - Live,6u2Z3WRZ6CjvZjzDBj9Orn
+475,Моральный кодекс - Славянские Танцы,Moralny Kodex - Славянские танцы (Slavyanskie Tantsy),6ENSrnJw2Jfpq8U7PVHTk3
+476,ЧайФ - Камарека,Chaif - Камарека,3goVdsYOLPdYHdp1EkftdF
+477,Браво - Выше всех,Bravo - Выше всех,7H0aab2aRUT0m92xrhY8WP
+478,Ногу Свело! - Сибирская Любовь,Nogu Svelo! - Сибирская любовь,60yO7dzq2frzIuo8Q9Xhj4
+479,Земфира - Мачо,Zemfira - Мачо,1oDVNEAJ8gV0kdNLV8BzD2
+480,Моральный кодекс - Актриса По Жизни,Moralny Kodex - Актриса (Аktrisa),3FamJT49xLh7vElhKPucLf
+481,Браво - 42 Минуты,Valeriy Syutkin - 42 минуты,2CvCVmTc9RNwlRDHHTDfG5
+482,Гарик Сукачев и Неприкасаемые - Гауди уходит,Garik Sukachov - Гауди уходит,7fOuhXPkSP5LkvmZIeTAxq
+483,Калинов Мост - Мать Европа,Kalinov Most - Мать Европа,2R68GAR6ztTM803AKykWOS
+484,Максим Леонидов - Позывные Весны,Maksim Leonidov - Позывные весны,1Pq6TIPl3ZnPNOAnd7f8j8
+485,Гарик Сукачев и Неприкасаемые - Дроля,"Garik Sukachov, Неприкасаемые - Дроля",6239HDnRIsobZPXifDall5
+486,"Старый Приятель - Все, Кого Ты Любила","Старый приятель - Все, кого ты любила",29hGWa8BonGkE1SqGuFqUV
+487,Секрет - Беспечный Ездок,Sekret - Беспечный ездок,044ogHIWZVjMKRsOYwRksC
+488,Ленинград и Кипелов - Я Свободен,"Sergey Shnurov, Кипелов - Свобода [Из к/ф ""Бумер. Фильм второй""]",1lE0VIfo3WLUmtQr52NzVy
+489,Мельница - Господин горных дорог,Melnitsa - Господин горных дорог,0uWSSd6Tw84wAkLmCvqN2t
+490,Пилот - Сфинксы,Pilot - Сфинксы,1CwbIg74kBwUcHP3vdTNd5
+491,DDT - Ты Не Один,DDT - Ты не один,48Ri6PnJrzcwWZUr1B850Y
+492,Сплин - Письмо,Splean - Письмо,0uB59HW0tC87URotPQKSyy
+493,5nizza - Солдат,5'nizza - Солдат,3SN4bOv4TQqgLeR1sMqtoh
+494,Би-2 и Диана Арбенина - Медленная звезда,БИ-2 feat. Диана Арбенина - Медленная звезда,0NYgpQo1xJR8yr9sLxuJIt
+495,Машина Времени - Марионетки,Mashina Vremeni - Марионетки,6LqnmhZRtsii0bUtQFdLnN
+496,Мультфильмы - Чужие звезды,МультFильмы - Чужие звёзды (Альтернативная версия),5eQT0JYaMYtFcwidWdtkh9
+497,"Гарик Сукачев, Воскресение и Бригада С - По Дороге Разочарований",Voskresenie - По дороге разочарований,4AGtB0uFvYUfThoe6kzva5
+498,Лампасы - Апрелевка,Лампасы - Апрелевка,7MqoPJG8zbLdQHnRwb4w29
+499,Пилот - Горько,Pilot - Горько,4sfuVb9gQ8tJlT3nTzjVOb
+500,Начало века и Хелависа - Тебя ждала я,"Начало Века, Хелависа - Тебя ждала",4FnI5lwN2fuQAa6bqprrki
