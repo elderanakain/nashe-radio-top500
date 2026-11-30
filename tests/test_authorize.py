@@ -1,32 +1,27 @@
 import base64
-import socket
-import threading
+import subprocess
 import urllib.error
 import urllib.parse
-import urllib.request
 from unittest import mock
 
 import pytest
 
 import authorize
-from authorize import REDIRECT_URI, SCOPES, authorize_url, exchange, store_secrets
+from authorize import REDIRECT_URI, SCOPES, authorize_url, code_from, exchange, store_secrets
 from fake_spotify import FakeSpotify
-from spotify import TOKEN_URL, SpotifyError, urllib_transport
+from spotify import SpotifyError, urllib_transport
 
-CLIENT_ID = "the-client-id"
-CLIENT_SECRET = "the-client-secret-value"
-REFRESH = "the-refresh-token-value"
-ACCESS = "the-access-token-value"
 REPO = "elderanakain/nashe-radio-top500"
+WORKFLOW = "https://github.com/elderanakain/nashe-radio-top500/actions/workflows/sync.yml"
 
 
 def test_authorize_url_carries_client_scopes_redirect_and_state():
-    url = authorize_url(CLIENT_ID, "st4te")
+    url = authorize_url("the-client-id", "st4te")
     parts = urllib.parse.urlsplit(url)
     assert f"{parts.scheme}://{parts.netloc}{parts.path}" == "https://accounts.spotify.com/authorize"
     assert dict(urllib.parse.parse_qsl(parts.query)) == {
         "response_type": "code",
-        "client_id": CLIENT_ID,
+        "client_id": "the-client-id",
         "scope": SCOPES,
         "redirect_uri": REDIRECT_URI,
         "state": "st4te",
@@ -35,231 +30,137 @@ def test_authorize_url_carries_client_scopes_redirect_and_state():
     assert REDIRECT_URI == "http://127.0.0.1:8888/callback"
 
 
-def test_exchange_sends_the_code_grant_with_basic_auth():
-    seen = []
+# --- code_from ---
 
-    def transport(method, url, headers, body):
-        seen.append((method, url, headers, body))
-        return 200, {}, b'{"access_token": "a", "refresh_token": "r"}'
 
-    assert exchange("the-code", CLIENT_ID, CLIENT_SECRET, transport) == {"access_token": "a", "refresh_token": "r"}
-    method, url, headers, body = seen[0]
-    assert (method, url) == ("POST", "https://accounts.spotify.com/api/token")
-    assert headers["Authorization"] == "Basic " + base64.b64encode(f"{CLIENT_ID}:{CLIENT_SECRET}".encode()).decode()
-    assert headers["Content-Type"] == "application/x-www-form-urlencoded"
-    assert dict(urllib.parse.parse_qsl(body.decode())) == {
-        "grant_type": "authorization_code",
-        "code": "the-code",
-        "redirect_uri": REDIRECT_URI,
-    }
+def test_code_from_returns_the_code_of_the_pasted_address():
+    assert code_from(f"  {REDIRECT_URI}?code=abc&state=good\n", "good") == "abc"
 
 
 @pytest.mark.parametrize(
-    "reply",
+    ("query", "message"),
     [
-        (400, b'{"error": "invalid_grant"}'),
-        (200, b'{"access_token": "a"}'),  # no refresh token: nothing to store
-        (200, b"not json"),
+        ("code=abc&state=evil", "the address is not from the sign-in this script started"),
+        ("code=abc", "the address is not from the sign-in this script started"),
+        ("error=access_denied&state=good", "Spotify refused the sign-in: access_denied"),
+        ("state=good", "the address carries no code"),
     ],
+    ids=["wrong-state", "no-state", "error", "no-code"],
 )
-def test_exchange_rejects_a_reply_without_both_tokens(reply):
+def test_code_from_turns_away_a_bad_address(query, message):
     with pytest.raises(SpotifyError) as e:
-        exchange("c", CLIENT_ID, CLIENT_SECRET, lambda *a: (reply[0], {}, reply[1]))
-    assert CLIENT_SECRET not in str(e.value)
+        code_from(f"{REDIRECT_URI}?{query}", "good")
+    assert str(e.value) == message
+
+
+# --- exchange ---
+
+
+def test_exchange_sends_the_code_grant_with_basic_auth():
+    fake = FakeSpotify([])
+    assert exchange(fake.code, fake.client_id, fake.client_secret, fake)["refresh_token"] == fake.refresh_token
+    request = fake.requests[0]
+    assert (request.method, request.url) == ("POST", "https://accounts.spotify.com/api/token")
+    basic = base64.b64encode(f"{fake.client_id}:{fake.client_secret}".encode()).decode()
+    assert request.headers["authorization"] == f"Basic {basic}"
+    assert request.headers["content-type"] == "application/x-www-form-urlencoded"
+
+
+def test_exchange_turns_invalid_grant_into_a_refused_code():
+    fake = FakeSpotify([])
+    fake.invalid_grant = True
+    with pytest.raises(SpotifyError) as e:
+        exchange(fake.code, fake.client_id, fake.client_secret, fake)
+    assert str(e.value) == "Spotify refused the authorization code; run the script again"
+
+
+def test_exchange_rejects_a_reply_that_is_not_json_without_the_secret():
+    with pytest.raises(SpotifyError) as e:
+        exchange("c", "id", "the-secret", lambda *a: (200, {}, b"not json"))
+    assert "the-secret" not in str(e.value)
 
 
 def test_store_secrets_puts_values_on_stdin_only():
     calls = []
-
-    def run(argv, **kw):
-        calls.append((argv, kw))
-
-    values = {"SPOTIFY_CLIENT_ID": CLIENT_ID, "SPOTIFY_CLIENT_SECRET": CLIENT_SECRET, "SPOTIFY_REFRESH_TOKEN": REFRESH}
-    store_secrets(values, run)
-
-    assert [argv for argv, _ in calls] == [
-        ["gh", "secret", "set", name, "--env", "spotify", "--repo", REPO] for name in values
-    ]
+    values = {"SPOTIFY_CLIENT_ID": "id-1d", "SPOTIFY_CLIENT_SECRET": "s3cr3t", "SPOTIFY_REFRESH_TOKEN": "r3fr3sh"}
+    store_secrets(values, lambda argv, **kw: calls.append((argv, kw)))
+    assert [argv for argv, _ in calls] == [["gh", "secret", "set", name, "--env", "spotify", "--repo", REPO] for name in values]
     for (argv, kw), value in zip(calls, values.values()):
-        assert kw["input"] == value
-        assert kw["check"] is True
+        assert (kw["input"], kw["check"]) == (value, True)
         assert value not in argv
-
-
-# --- the callback ---
-
-
-def free_port():
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        return s.getsockname()[1]
-
-
-def serve(state, query, before=lambda port: None):
-    """Run wait_for_callback on a free loopback port, run before(port), send one GET to /callback, return (code, error, status, body)."""
-    port = free_port()
-    ready = threading.Event()
-    box = {}
-
-    def server():
-        try:
-            box["code"] = authorize.wait_for_callback(state, ready.set, port=port)
-        except SpotifyError as e:
-            box["error"] = e
-
-    t = threading.Thread(target=server)
-    t.start()
-    assert ready.wait(5)
-    before(port)
-    try:
-        with urllib.request.urlopen(f"http://127.0.0.1:{port}/callback?{query}", timeout=5) as r:
-            status, body = r.status, r.read().decode()
-    except urllib.error.HTTPError as e:
-        status, body = e.code, e.read().decode()
-    t.join(5)
-    return box.get("code"), box.get("error"), status, body
-
-
-def test_callback_returns_the_code_for_the_right_state():
-    code, error, status, body = serve("good", "code=abc&state=good")
-    assert (code, error, status) == ("abc", None, 200)
-    assert "terminal" in body
-
-
-def test_callback_ignores_a_stray_path_and_an_empty_connection():
-    seen = []
-
-    def stray(port):
-        socket.create_connection(("127.0.0.1", port), timeout=5).close()  # a browser's speculative connection
-        try:
-            urllib.request.urlopen(f"http://127.0.0.1:{port}/favicon.ico", timeout=5)
-        except urllib.error.HTTPError as e:
-            seen.append(e.code)
-
-    code, error, status, _ = serve("good", "code=abc&state=good", before=stray)
-    assert seen == [404]
-    assert (code, error, status) == ("abc", None, 200)
-
-
-def test_callback_turns_away_a_wrong_state():
-    code, error, status, body = serve("good", "code=abc&state=evil")
-    assert code is None
-    assert isinstance(error, SpotifyError)
-    assert status == 400
-
-
-def test_callback_turns_away_an_error_parameter():
-    code, error, _, _ = serve("good", "error=access_denied&state=good")
-    assert code is None
-    assert "access_denied" in str(error)
-
-
-def test_callback_turns_away_a_missing_code():
-    code, error, _, _ = serve("good", "state=good")
-    assert code is None
-    assert isinstance(error, SpotifyError)
 
 
 # --- main ---
 
 
 @pytest.fixture
-def stubbed(monkeypatch):
-    stubs = {"opened": [], "waits": [], "runs": []}
-    monkeypatch.setattr("builtins.input", lambda prompt="": CLIENT_ID)
-    monkeypatch.setattr(authorize.getpass, "getpass", lambda prompt="": CLIENT_SECRET)
-
-    def wait(state, opener, **kw):
-        stubs["waits"].append(state)
-        opener()
-        return "the-code"
-
-    monkeypatch.setattr(authorize, "wait_for_callback", wait)
-    monkeypatch.setattr(authorize.webbrowser, "open", lambda url: stubs["opened"].append(url) or True)
-    return stubs
-
-
-def test_main_stores_the_secrets_and_prints_only_the_dry_run(stubbed, capsys):
+def owner(monkeypatch):
+    """The owner at the terminal: types the fake's client id and secret, then pastes the address Spotify redirected to."""
     fake = FakeSpotify([])
-    fake.client_id, fake.client_secret = CLIENT_ID, CLIENT_SECRET
-    fake.refresh_token, fake.access_token = REFRESH, ACCESS
-    grants = []
+    seen = {"opened": [], "runs": [], "query": None}
 
-    def transport(method, url, headers, body):
-        if url == TOKEN_URL:
-            grant = dict(urllib.parse.parse_qsl(body.decode()))
-            grants.append(grant["grant_type"])
-            if grant["grant_type"] == "authorization_code":
-                return 200, {}, f'{{"access_token": "exchange-token", "refresh_token": "{REFRESH}"}}'.encode()
-            return fake(method, url, headers, body)  # the refresh grant, as the sync job will send it
-        assert headers["Authorization"] == f"Bearer {ACCESS}"
-        return fake(method, url, headers, body)
+    def type_in(prompt=""):
+        if prompt.startswith("Paste"):
+            state = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(seen["opened"][0]).query))["state"]
+            return f"{REDIRECT_URI}?{seen['query'] or f'code={fake.code}&state={state}'}"
+        return fake.client_id
 
-    runs = []
-    assert authorize.main(transport=transport, run=lambda argv, **kw: runs.append((argv, kw))) == 0
+    monkeypatch.setattr("builtins.input", type_in)
+    monkeypatch.setattr(authorize.getpass, "getpass", lambda prompt="": fake.client_secret)
+    monkeypatch.setattr(authorize.webbrowser, "open", lambda url: seen["opened"].append(url) or True)
+    seen["run"] = lambda argv, **kw: seen["runs"].append((argv, kw))
+    return fake, seen
 
-    assert grants == ["authorization_code", "refresh_token"]  # the dry run uses the stored pair, not the exchange's token
-    assert [kw["input"] for _, kw in runs] == [CLIENT_ID, CLIENT_SECRET, REFRESH]
-    assert all(CLIENT_SECRET not in argv and REFRESH not in argv for argv, _ in runs)
-    assert len(stubbed["opened"]) == 1 and CLIENT_ID in stubbed["opened"][0]
-    state = stubbed["waits"][0]
-    assert f"state={state}" in stubbed["opened"][0]
 
+def test_main_stores_the_secrets_and_points_at_the_workflow(owner, capsys):
+    fake, seen = owner
+    assert authorize.main(transport=fake, run=seen["run"]) == 0
+
+    assert [kw["input"] for _, kw in seen["runs"]] == [fake.client_id, fake.client_secret, fake.refresh_token]
+    assert all(fake.client_secret not in argv and fake.refresh_token not in argv for argv, _ in seen["runs"])
+    assert len(seen["opened"]) == 1 and fake.client_id in seen["opened"][0]
     out = capsys.readouterr()
-    shown = out.out + out.err
-    for secret in (CLIENT_SECRET, ACCESS, REFRESH):
-        assert secret not in shown
-    assert "added at 1" in shown  # the dry run against the empty playlist
+    assert out.err == ""
+    assert out.out.splitlines()[-2:] == [
+        f"Stored SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, SPOTIFY_REFRESH_TOKEN in the spotify environment of {REPO}.",
+        f"Now run the Sync playlist workflow with dry_run ticked: {WORKFLOW}",
+    ]
+    for secret in (fake.client_secret, fake.refresh_token, fake.access_token, fake.code):
+        assert secret not in out.out + out.err
 
 
-def test_main_keeps_the_stored_secrets_when_the_dry_run_fails(stubbed, capsys):
-    def transport(method, url, headers, body):
-        if url == TOKEN_URL:
-            return 200, {}, f'{{"access_token": "{ACCESS}", "refresh_token": "{REFRESH}"}}'.encode()
-        return 403, {}, b'{"error": {"message": "Forbidden"}}'
-
-    runs = []
-    assert authorize.main(transport=transport, run=lambda argv, **kw: runs.append(argv)) == 1
-    assert len(runs) == 3
-    shown = "".join(capsys.readouterr())
-    assert "Forbidden" in shown
-    for secret in (CLIENT_SECRET, ACCESS, REFRESH):
-        assert secret not in shown
+def test_main_needs_both_the_client_id_and_secret(owner, monkeypatch, capsys):
+    fake, seen = owner
+    monkeypatch.setattr(authorize.getpass, "getpass", lambda prompt="": "  ")
+    assert authorize.main(transport=fake, run=seen["run"]) == 1
+    assert capsys.readouterr().err == "error: client id and secret are both needed\n"
+    assert seen["opened"] == [] and fake.requests == []
 
 
-def test_main_stops_before_storing_when_the_callback_fails(stubbed, monkeypatch, capsys):
-    def wait(state, opener, **kw):
-        raise SpotifyError("state does not match")
-
-    monkeypatch.setattr(authorize, "wait_for_callback", wait)
-    runs = []
-    assert authorize.main(transport=lambda *a: pytest.fail("no request"), run=lambda *a, **kw: runs.append(a)) == 1
-    assert runs == []
-    assert "state does not match" in "".join(capsys.readouterr())
+def test_main_stops_before_the_exchange_when_the_address_is_wrong(owner, capsys):
+    fake, seen = owner
+    seen["query"] = f"code={fake.code}&state=evil"
+    assert authorize.main(transport=fake, run=seen["run"]) == 1
+    assert capsys.readouterr().err == "error: the address is not from the sign-in this script started\n"
+    assert fake.requests == [] and seen["runs"] == []
 
 
-def test_main_reports_a_network_failure_during_the_exchange(stubbed, capsys):
-    runs = []
+def test_main_reports_a_network_failure_during_the_exchange(owner, capsys):
+    _, seen = owner
     with mock.patch("urllib.request.urlopen", side_effect=urllib.error.URLError("offline")):
-        assert authorize.main(transport=urllib_transport, run=lambda *a, **kw: runs.append(a)) == 1
-    assert runs == []
-    assert capsys.readouterr().err == "error: POST accounts.spotify.com/api/token: offline\n"  # not "cannot listen"
+        assert authorize.main(transport=urllib_transport, run=seen["run"]) == 1
+    assert seen["runs"] == []
+    assert capsys.readouterr().err == "error: POST accounts.spotify.com/api/token: offline\n"
 
 
-def test_main_reports_a_network_failure_during_the_dry_run(stubbed, capsys):
-    def transport(method, url, headers, body):
-        if dict(urllib.parse.parse_qsl(body.decode())).get("grant_type") == "authorization_code":
-            return 200, {}, f'{{"access_token": "{ACCESS}", "refresh_token": "{REFRESH}"}}'.encode()
-        return urllib_transport(method, url, headers, body)  # the refresh grant finds the network down
+def test_main_reports_a_failed_gh_without_the_secret(owner, capsys):
+    fake, _ = owner
 
-    runs = []
-    with mock.patch("urllib.request.urlopen", side_effect=urllib.error.URLError("offline")):
-        assert authorize.main(transport=transport, run=lambda argv, **kw: runs.append(argv)) == 1
-    assert len(runs) == 3
-    assert capsys.readouterr().err == "error: POST accounts.spotify.com/api/token: offline\n"  # not "playlist.csv: ..."
+    def failing(argv, **kw):
+        raise subprocess.CalledProcessError(1, argv)
 
-
-def test_csv_path_is_the_repo_root_playlist():
-    assert authorize.CSV_PATH.name == "playlist.csv"
-    assert authorize.CSV_PATH.parent.name != "sync"
-    assert authorize.CSV_PATH.exists()
+    assert authorize.main(transport=fake, run=failing) == 1
+    err = capsys.readouterr().err
+    assert err.startswith("error: Command ") and "SPOTIFY_CLIENT_ID" in err
+    for secret in (fake.client_secret, fake.refresh_token, fake.access_token):
+        assert secret not in err

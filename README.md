@@ -27,6 +27,6 @@ A change that removes more than 10 tracks is held back until the owner runs the 
 For the owner.
 
 1. Create an app at <https://developer.spotify.com/dashboard> with the Web API and the redirect URI `http://127.0.0.1:8888/callback`. The account needs Spotify Premium for an app in development mode.
-2. From the repo root, run `python3 sync/authorize.py` and approve on Spotify's page. It needs the GitHub CLI (`gh`) signed in to the repo owner's account. It stores the secrets and shows a dry run.
+2. From the repo root, run `python3 sync/authorize.py`. It needs the GitHub CLI (`gh`) signed in to the repo owner's account. It asks for the app's client id and secret and opens Spotify's page. After you approve, the browser can't connect to 127.0.0.1: paste its address into the terminal, and the script stores the secrets. Then run the Sync playlist workflow with dry_run ticked to see the plan.
 
 The sign-in lasts 6 months. When a sync fails with "Spotify sign-in expired", run the command again, then re-run the latest sync.

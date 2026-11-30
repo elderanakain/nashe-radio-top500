@@ -16,6 +16,7 @@ def run(current, target):
         after = apply(items, edit)
         if isinstance(edit, Move):
             assert after != items, f"no-op {edit}"
+            assert edit.uri == items[edit.range_start], f"{edit} names another track"
         items = after
     assert items == target
     return edits
@@ -70,12 +71,12 @@ def test_swap_of_two_neighbours_is_one_move():
 
 def test_first_track_to_the_end_is_one_move():
     current = ids(10)
-    assert run(current, current[1:] + current[:1]) == [Move(0, 10)]
+    assert run(current, current[1:] + current[:1]) == [Move(0, 10, current[0])]
 
 
 def test_last_track_to_the_front_is_one_move():
     current = ids(10)
-    assert run(current, current[-1:] + current[:-1]) == [Move(9, 0)]
+    assert run(current, current[-1:] + current[:-1]) == [Move(9, 0, current[9])]
 
 
 def test_mixed_case_stays_within_seven_edits():

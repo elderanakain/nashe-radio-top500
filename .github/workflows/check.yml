@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          fetch-depth: 2
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
@@ -20,8 +20,6 @@ jobs:
           pip install pytest
           pytest -q
       - name: Check playlist.csv against the base branch
-        env:
-          BASE_REF: ${{ github.base_ref }}
         run: |
-          git show "origin/$BASE_REF:playlist.csv" > "$RUNNER_TEMP/base.csv"
-          python3 sync/check.py playlist.csv --base "$RUNNER_TEMP/base.csv"
+          git show HEAD^1:playlist.csv > "$RUNNER_TEMP/base.csv"
+          python3 sync/check.py playlist.csv "$RUNNER_TEMP/base.csv"

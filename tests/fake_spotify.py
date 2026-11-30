@@ -59,18 +59,13 @@ class FakeSpotify:
         self.playlist_id = PLAYLIST_ID
         self.client_id, self.client_secret = "client-id-1d", "client-secret-s3cr3t"
         self.refresh_token, self.access_token = "refresh-token-r3fr3sh", "access-token-4cc355"
+        self.code = "auth-code-c0d3"  # the authorization code the sign-in page hands out
         self.invalid_grant = False  # the token endpoint answers 400 invalid_grant
-        self.new_refresh_token: str | None = None  # sent back with the access token
         self.throttle = 0  # the next this-many playlist requests answer 429
         self.retry_after = 1
         self.raw: dict[int, dict] = {}  # index -> entry served instead of the usual one
         self.relinked: dict[str, str] = {}  # stored uri -> uri of the playable version
         self.requests: list[Request] = []
-        self._version = 0
-
-    @property
-    def snapshot(self) -> str:
-        return f"snapshot-{self._version}"
 
     @property
     def writes(self) -> list[Request]:
@@ -94,11 +89,12 @@ class FakeSpotify:
             return self._reply(401, {"error": "invalid_client"})
         if self.invalid_grant:
             return self._reply(400, {"error": "invalid_grant", "error_description": "Refresh token revoked"})
-        if form.get("grant_type") != ["refresh_token"] or form.get("refresh_token") != [self.refresh_token]:
-            return self._reply(400, {"error": "invalid_request"})
         reply = {"access_token": self.access_token, "token_type": "Bearer", "expires_in": 3600}
-        if self.new_refresh_token:
-            reply["refresh_token"] = self.new_refresh_token
+        code_grant = {"grant_type": ["authorization_code"], "code": [self.code], "redirect_uri": ["http://127.0.0.1:8888/callback"]}
+        if form == code_grant:
+            return self._reply(200, reply | {"refresh_token": self.refresh_token})
+        if form != {"grant_type": ["refresh_token"], "refresh_token": [self.refresh_token]}:
+            return self._reply(400, {"error": "invalid_request"})
         return self._reply(200, reply)
 
     def _playlist(self, method, url, headers, data):
@@ -111,16 +107,13 @@ class FakeSpotify:
         query = parse_qs(parsed.query)
         if "market" in query:
             return self._reply(400, {"error": {"status": 400, "message": "market is never sent"}})
-        base = f"/v1/playlists/{self.playlist_id}"
-        if parsed.path == base and method == "GET" and query.get("fields") == ["snapshot_id"]:
-            return self._reply(200, {"snapshot_id": self.snapshot})
-        if parsed.path != f"{base}/items":
+        if parsed.path != f"/v1/playlists/{self.playlist_id}/items":
             return self._reply(404, {"error": {"status": 404, "message": "Not found"}})
         if method == "GET":
             return self._page(query)
         try:
             return self._edit(method, data)
-        except (ValueError, KeyError, TypeError) as e:
+        except (ValueError, KeyError, TypeError, IndexError) as e:
             return self._reply(400, {"error": {"status": 400, "message": str(e)}})
 
     def _page(self, query):
@@ -146,19 +139,12 @@ class FakeSpotify:
         if method == "POST":
             edit = Add(tuple(data["uris"]), data["position"])
         elif method == "PUT":
-            self._check_snapshot(data)
             if data.get("range_length", 1) != 1:
                 raise ValueError("only one item moves at a time")
-            edit = Move(data["range_start"], data["insert_before"])
+            edit = Move(data["range_start"], data["insert_before"], self.items[data["range_start"]])
         elif method == "DELETE":
-            self._check_snapshot(data)
             edit = Remove(tuple(entry["uri"] for entry in data["items"]))
         else:
             return self._reply(405, {})
         self.items = apply(self.items, edit)
-        self._version += 1
-        return self._reply(201 if method == "POST" else 200, {"snapshot_id": self.snapshot})
-
-    def _check_snapshot(self, data):
-        if data.get("snapshot_id") != self.snapshot:
-            raise ValueError(f"snapshot_id {data.get('snapshot_id')!r} is not the current {self.snapshot!r}")
+        return self._reply(201 if method == "POST" else 200, {})

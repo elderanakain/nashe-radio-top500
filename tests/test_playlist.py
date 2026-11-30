@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 import playlist
-from playlist import HEADER, Row, problems, read, uris
+from playlist import HEADER, Row, load, problems, read, uris
 
 REPO_CSV = Path(__file__).resolve().parent.parent / "playlist.csv"
 
@@ -48,8 +48,22 @@ def test_read_skips_rows_of_empty_cells(tmp_path):
 def test_read_rejects_a_row_with_the_wrong_number_of_columns(tmp_path):
     path = tmp_path / "short.csv"
     path.write_text(",".join(HEADER) + "\n1,a,b\n", encoding="utf-8")
-    with pytest.raises(ValueError, match="line 2"):
+    with pytest.raises(ValueError, match="^short.csv line 2: expected 4 columns, found 3$"):
         read(path)
+
+
+def test_load_returns_the_rows_of_a_clean_csv():
+    assert load(REPO_CSV) == read(REPO_CSV)[1]
+
+
+def test_load_names_the_file_and_lists_its_problems(tmp_path):
+    path = tmp_path / "bad.csv"
+    path.write_text(",".join(HEADER) + "\n1,a,b,c\n", encoding="utf-8")
+    with pytest.raises(ValueError) as e:
+        load(path)
+    assert str(e.value) == "\n".join(
+        ["bad.csv has problems:", "expected 500 rows, found 1", "position 1: track id 'c' is not 22 letters and digits"]
+    )
 
 
 def test_valid_rows_have_no_problems():

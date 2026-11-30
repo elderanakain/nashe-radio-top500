@@ -29,9 +29,18 @@ def read(path) -> tuple[list[str], list[Row]]:
     rows = []
     for line, cells in records[1:]:
         if len(cells) != len(Row._fields):
-            raise ValueError(f"line {line}: expected {len(Row._fields)} columns, found {len(cells)}")
+            raise ValueError(f"{Path(path).name} line {line}: expected {len(Row._fields)} columns, found {len(cells)}")
         rows.append(Row(*cells))
     return header, rows
+
+
+def load(path) -> list[Row]:
+    """Return the rows of a CSV that has no problems; otherwise raise a ValueError listing them."""
+    header, rows = read(path)
+    found = problems(header, rows)
+    if found:
+        raise ValueError("\n".join([f"{Path(path).name} has problems:", *found]))
+    return rows
 
 
 def problems(header: list[str], rows: list[Row]) -> list[str]:

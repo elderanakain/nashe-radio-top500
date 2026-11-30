@@ -10,7 +10,10 @@ from playlist import HEADER
 from spotify import SpotifyError, urllib_transport
 
 OEMBED = "https://open.spotify.com/oembed?url=spotify:track:"
-WARNING = "this would remove 11 tracks; the sync stops above 10 — merge, then run the sync by hand with max_removals 11"
+NOTE = (
+    "This would remove 11 tracks; the sync stops above 10. "
+    "After merging, run the Sync playlist workflow by hand with max_removals 11."
+)
 
 
 def tid(n):
@@ -62,7 +65,7 @@ def summary(tmp_path, monkeypatch):
 
 
 def run(head, base, transport=None):
-    return check.main([head, "--base", base], transport=transport or FakeOembed())
+    return check.main([head, base], transport=transport or FakeOembed())
 
 
 # --- lookup ---
@@ -99,11 +102,15 @@ def test_clean_csv_without_new_ids_makes_no_lookups(files, summary):
     assert summary.read_text().splitlines() == ["```", "no changes", "```"]
 
 
-def test_unknown_new_id_fails_and_names_the_position(files, summary, capsys):
+def test_unknown_new_ids_fail_after_the_report_with_one_line_each(files, summary, capsys):
     ids = [tid(i) for i in range(500)]
-    head, base = files(ids, ids[:2] + ids[3:])
-    assert run(head, base, FakeOembed({tid(2): 404})) == 1
-    assert "position 3" in capsys.readouterr().err
+    head, base = files(ids, ids[:2] + ids[4:])
+    assert run(head, base, FakeOembed({tid(2): 404, tid(3): 404})) == 1
+    assert capsys.readouterr().err.splitlines() == [
+        f"position 3: track id '{tid(2)}' is not on Spotify",
+        f"position 4: track id '{tid(3)}' is not on Spotify",
+    ]
+    assert "added at 3:" in summary.read_text()
 
 
 def test_a_200_with_an_empty_title_passes(files, summary):
@@ -124,7 +131,7 @@ def test_a_lookup_error_fails_instead_of_raising(files, summary, capsys):
     ids = [tid(i) for i in range(500)]
     head, base = files(ids, ids[:2] + ids[3:])
     assert run(head, base, FakeOembed({tid(2): 500})) == 1
-    assert "500" in capsys.readouterr().err
+    assert capsys.readouterr().err == f"oembed lookup of {tid(2)} answered HTTP 500\n"
 
 
 def test_one_insert_near_the_top_is_one_add_and_no_moves(files, summary):
@@ -135,23 +142,24 @@ def test_one_insert_near_the_top_is_one_add_and_no_moves(files, summary):
     assert lines == ["```", f"added at 3: spotify:track:{tid(2)}", "```"]
 
 
-def test_eleven_removals_warn_and_do_not_fail(files, summary, capsys):
+def test_eleven_removals_add_a_note_and_do_not_fail(files, summary, capsys):
     ids = [tid(i) for i in range(500)]
     head, base = files(ids, ids + [tid(i) for i in range(500, 511)])
     assert run(head, base) == 0
-    assert f"::warning file=playlist.csv::{WARNING}" in capsys.readouterr().out.splitlines()
+    assert capsys.readouterr().out == ""
     text = summary.read_text()
     assert text.count("removed:") == 11
-    assert text.endswith(f"```\n\n{WARNING}\n")
+    assert text.endswith(f"```\n\n{NOTE}\n")
 
 
-def test_ten_removals_pass(files, summary):
+def test_ten_removals_pass_without_a_note(files, summary):
     ids = [tid(i) for i in range(500)]
     head, base = files(ids, ids + [tid(i) for i in range(500, 510)])
     assert run(head, base) == 0
+    assert summary.read_text().endswith("```\n")
 
 
-def test_a_base_with_removed_by_artist_cells_is_accepted(files, summary):
+def test_a_base_that_fails_the_checks_is_still_read(files, summary):
     ids = [tid(i) for i in range(500)]
     head, base = files(ids, ["Removed by artist" if i in (4, 9) else t for i, t in enumerate(ids)])
     fake = FakeOembed()
@@ -164,7 +172,7 @@ def test_head_problems_fail_and_skip_lookups_and_planning(files, summary, capsys
     head, base = files(ids, [tid(i) for i in range(500)])
     fake = FakeOembed()
     assert run(head, base, fake) == 1
-    assert "expected 500 rows, found 499" in capsys.readouterr().err
+    assert capsys.readouterr().err == "head.csv has problems:\nexpected 500 rows, found 499\n"
     assert fake.requests == []
     assert not summary.exists()
 
@@ -175,7 +183,14 @@ def test_a_malformed_head_row_is_a_problem_not_a_traceback(files, summary, capsy
     with open(head, "a", encoding="utf-8") as f:
         f.write("501,only,three\n")
     assert run(head, base) == 1
-    assert "expected 4 columns, found 3" in capsys.readouterr().err
+    assert capsys.readouterr().err == "head.csv line 502: expected 4 columns, found 3\n"
+
+
+def test_main_reads_both_paths_from_argv(files, summary, monkeypatch):
+    ids = [tid(i) for i in range(500)]
+    head, base = files(ids, ids)
+    monkeypatch.setattr(check.sys, "argv", ["check.py", head, base])
+    assert check.main(transport=FakeOembed()) == 0
 
 
 def test_the_summary_goes_to_stdout_without_github_step_summary(files, monkeypatch, capsys):
@@ -191,4 +206,4 @@ def test_a_network_failure_is_one_error_line_and_exit_1(files, summary, capsys):
     head, base = files(ids, ids[:2] + ids[3:])
     with mock.patch("urllib.request.urlopen", side_effect=urllib.error.URLError("offline")):
         assert run(head, base, urllib_transport) == 1
-    assert capsys.readouterr().err == "error: GET open.spotify.com/oembed: offline\n"
+    assert capsys.readouterr().err == "GET open.spotify.com/oembed: offline\n"
