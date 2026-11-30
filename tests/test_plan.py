@@ -90,14 +90,29 @@ def test_mixed_case_stays_within_seven_edits():
     assert len(run(current, target)) <= 7
 
 
+def random_case(seed):
+    rng = random.Random(seed)
+    pool = ids(80)
+    current = rng.sample(pool[:60], 50)
+    target = rng.sample(current, rng.randint(30, 50)) + rng.sample(pool[60:], rng.randint(0, 10))
+    rng.shuffle(target)
+    return current, target
+
+
 def test_random_permutations_take_the_fewest_moves():
     for seed in range(200):
-        rng = random.Random(seed)
-        pool = ids(80)
-        current = rng.sample(pool[:60], 50)
-        target = rng.sample(current, rng.randint(30, 50)) + rng.sample(pool[60:], rng.randint(0, 10))
-        rng.shuffle(target)
+        current, target = random_case(seed)
         edits = run(current, target)
         index = {u: i for i, u in enumerate(target)}
         existing = [index[u] for u in current if u in index]
         assert sum(isinstance(e, Move) for e in edits) == len(existing) - lis_length(existing), seed
+
+
+def test_a_track_in_both_lists_is_only_moved_so_it_keeps_its_date_added():
+    for seed in range(200):
+        current, target = random_case(seed)
+        edits = run(current, target)
+        removed = {u for e in edits if isinstance(e, Remove) for u in e.uris}
+        added = {u for e in edits if isinstance(e, Add) for u in e.uris}
+        assert removed == set(current) - set(target), seed
+        assert added == set(target) - set(current), seed
