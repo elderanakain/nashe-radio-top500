@@ -16,7 +16,7 @@ Some tracks don't play in some countries. They stay in the list.
 
 ## Proposing a change
 
-Edit `playlist.csv` in a pull request. Keep one row per song, positions 1 to 500 and the header.
+Edit `playlist.csv` in a pull request. Keep one row per song, positions 1 to 500 and the header. A pull request that changes any other file is closed: merged code runs with the playlist's Spotify access.
 
 The check runs and shows what would change on Spotify. The owner merges. The Spotify playlist then follows the CSV and changes only what differs, so unchanged tracks keep their date added.
 
