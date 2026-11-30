@@ -1,0 +1,27 @@
+name: Check playlist
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Run the tests
+        run: |
+          pip install pytest
+          pytest -q
+      - name: Check playlist.csv against the base branch
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git show "origin/$BASE_REF:playlist.csv" > "$RUNNER_TEMP/base.csv"
+          python3 sync/check.py playlist.csv --base "$RUNNER_TEMP/base.csv"
