@@ -51,7 +51,15 @@ def store_secrets(values: dict[str, str], run: Callable = subprocess.run) -> Non
 
 class _Callback(BaseHTTPRequestHandler):
     def do_GET(self):
-        query = {k: v[0] for k, v in urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).items()}
+        target = urllib.parse.urlsplit(self.path)
+        if target.path != urllib.parse.urlsplit(REDIRECT_URI).path:  # a favicon or stray request is not the reply
+            self.send_response(404)
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(b"Not found.")
+            return
+        self.server.answered = True
+        query = {k: v[0] for k, v in urllib.parse.parse_qs(target.query).items()}
         state = query.get("state", "")
         if not hmac.compare_digest(state.encode(), self.server.state.encode()):
             problem = "the state does not match: this reply did not come from the sign-in this script started"
@@ -74,11 +82,12 @@ class _Callback(BaseHTTPRequestHandler):
 
 
 def wait_for_callback(state: str, opener: Callable[[], object], port: int = PORT) -> str:
-    """Serve one request on loopback, call opener once the port is bound, and return the code it carries."""
+    """Serve loopback until one request to /callback has been answered, call opener once the port is bound, and return its code."""
     with HTTPServer((HOST, port), _Callback) as server:
-        server.state, server.code, server.problem = state, "", "no reply"
+        server.state, server.code, server.problem, server.answered = state, "", None, False
         opener()
-        server.handle_request()
+        while not server.answered:  # other paths and empty connections do not end the wait
+            server.handle_request()
     if server.problem:
         raise SpotifyError(server.problem)
     return server.code

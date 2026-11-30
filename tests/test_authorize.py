@@ -95,8 +95,8 @@ def free_port():
         return s.getsockname()[1]
 
 
-def serve(state, query):
-    """Run wait_for_callback on a free loopback port, send it one GET, return (code, error, status, body)."""
+def serve(state, query, before=lambda port: None):
+    """Run wait_for_callback on a free loopback port, run before(port), send one GET to /callback, return (code, error, status, body)."""
     port = free_port()
     ready = threading.Event()
     box = {}
@@ -110,6 +110,7 @@ def serve(state, query):
     t = threading.Thread(target=server)
     t.start()
     assert ready.wait(5)
+    before(port)
     try:
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/callback?{query}", timeout=5) as r:
             status, body = r.status, r.read().decode()
@@ -123,6 +124,21 @@ def test_callback_returns_the_code_for_the_right_state():
     code, error, status, body = serve("good", "code=abc&state=good")
     assert (code, error, status) == ("abc", None, 200)
     assert "terminal" in body
+
+
+def test_callback_ignores_a_stray_path_and_an_empty_connection():
+    seen = []
+
+    def stray(port):
+        socket.create_connection(("127.0.0.1", port), timeout=5).close()  # a browser's speculative connection
+        try:
+            urllib.request.urlopen(f"http://127.0.0.1:{port}/favicon.ico", timeout=5)
+        except urllib.error.HTTPError as e:
+            seen.append(e.code)
+
+    code, error, status, _ = serve("good", "code=abc&state=good", before=stray)
+    assert seen == [404]
+    assert (code, error, status) == ("abc", None, 200)
 
 
 def test_callback_turns_away_a_wrong_state():
